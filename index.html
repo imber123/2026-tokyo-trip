@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2026 도쿄여행단</title>
 <meta name="tyo-api" content="https://script.google.com/macros/s/AKfycbwbhgR2F2gGjOuGxm--Ux91qnvrOpIvT5G3G_vHTTOp9rUYGwIvpGrZh2oaS0YhavdDkg/exec">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2228,3 +2232,4 @@ render();
   db.doc('meta/trip').onSnapshot(s=>{tripExists=s.exists;trip={...DEFAULT_TRIP,...(s.data()||{})};if(!Array.isArray(trip.members)||!trip.members.length)trip.members=DEFAULT_TRIP.members;if(me&&!trip.members.some(m=>m.id===me))me=null;render()},fail);
 })();
 </script>
+</body></html>
