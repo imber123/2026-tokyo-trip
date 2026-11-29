@@ -938,8 +938,8 @@ function renderHeader(){
   if(trip.start){dt=dayDate(1)+' – '+dayDate(trip.days||1)+' · '+(trip.days||1)+'일'}
   $('#tripDates').textContent=dt;
   $('#tripMembers').innerHTML=trip.members.map(m=>`<span>${esc(mName(m))}</span>`).join('');
-  const target=trip.appUrl||trip.webAppUrl;
-  const mv=$('#moved'),mvGas=isGas&&!!trip.appUrl,mvOn=mvGas||(!isGas&&!API_URL&&!!target);mv.hidden=!mvOn;if(mvOn&&mv.dataset.on!==target){mv.dataset.on=target;mv.innerHTML=mvGas
+  const target=trip.appUrl||APP_URL_DEFAULT;
+  const mv=$('#moved'),mvGas=isGas&&!!target,mvOn=mvGas||(!isGas&&!API_URL&&!!target);mv.hidden=!mvOn;if(mvOn&&mv.dataset.on!==target){mv.dataset.on=target;mv.innerHTML=mvGas
     ?`<span><b>경고 문구 없는 새 주소가 생겼어요.</b> 데이터는 똑같아요. 홈 화면 바로가기를 새 주소로 바꿔 주세요.</span><a class="btn sm primary" href="${esc(trip.appUrl)}" target="_blank" rel="noopener">새 주소 열기</a>`
     :`<span><b>새 주소로 옮겼어요.</b> 이제 친구들과 함께 고치는 앱은 새 주소예요. 여기서 바꾼 내용은 새 앱에 반영되지 않아요.</span><a class="btn sm primary" href="${esc(target)}" target="_blank" rel="noopener">새 앱 열기</a>`}
   const fm=document.documentElement.dataset.font==='gothic'?'gothic':'hand';document.querySelectorAll('[data-font-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fontSet===fm));
@@ -1734,9 +1734,10 @@ function renderInfo(){
   $('#refTbl').innerHTML=rs.length?`<table><thead><tr><th>분류</th><th>내용</th><th>공유</th><th>링크</th></tr></thead><tbody>${rs.map(r=>`<tr><td class="muted">${esc(r.cat||'')}</td><td>${esc(r.title)}${r.note?`<div class="note">${esc(r.note)}</div>`:''}</td><td>${esc(r.who||'')}</td><td>${(r.urls||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${linkLabel(u)}↗</a>`).join(' ')}</td></tr>`).join('')}</tbody></table>`:'';
 }
 
+const APP_URL_DEFAULT='https://imber123.github.io/2026-tokyo-trip/';
 function guideMsg(){
-  const url=trip.appUrl||trip.webAppUrl||'(앱 주소)';const ms=trip.members.map(mName).join(' ');
-  return `✈️ ${trip.title||'2026 도쿄여행단'} 앱 안내\n\n저장한 장소·투표·일정·쇼핑을 한곳에서 같이 봐요. 로그인은 필요 없어요.\n👉 ${url}\n\n처음 할 일\n1) 링크 열고 홈 화면에 추가 (아이폰: Safari 공유 → 홈 화면에 추가 / 안드로이드: Chrome ⋮ → 홈 화면에 추가)\n2) 맨 위 '나는'에서 내 이름 고르기 (${ms})\n3) '후보 투표' 탭에서 가고 싶은 곳에 내 이름 누르기\n4) '일정·동선' 탭에서 Day마다 '＋ 장소 추가' → 여러 곳 체크해서 한 번에 담기\n\n장소 추가: 구글맵에서 공유 → 복사 → '장소 모음' 탭의 '구글맵 링크로 바로 저장'에 붙여넣기\n안 갈 곳: 휴지통으로 (휴지통에서 되돌리기 가능)\n\n자세한 건 앱의 '사용법' 탭에 있어요!`;
+  const url=trip.appUrl||APP_URL_DEFAULT;const ms=trip.members.map(mName).join(' ');
+  return `✈️ ${trip.title||'2026 도쿄여행단'} 앱 안내\n\n저장한 장소·투표·일정·쇼핑을 한곳에서 같이 봐요. 로그인은 필요 없어요.\n👉 ${url}\n\n처음 할 일\n1) 링크 열고 홈 화면에 추가 (아이폰: Safari 공유 → 홈 화면에 추가 / 안드로이드: Chrome ⋮ → 홈 화면에 추가)\n2) 맨 위 '나는'에서 내 이름 고르기 (${ms})\n3) '후보 투표' 탭에서 가고 싶은 곳에 내 이름 누르기\n4) '일정·동선' 탭에서 Day마다 '＋ 장소 추가' → 여러 곳 체크해서 한 번에 담기\n5) '쇼핑' 탭의 돈키호테·편의점 추천에서 사고 싶은 건 '＋ 담기'\n\n※ 예전 구글 스크립트 주소 대신 위 새 주소를 써 주세요 (경고 문구 없음, 데이터는 같아요). 홈 화면 바로가기도 새 주소로 바꿔 주세요.\n\n장소 추가: 구글맵에서 공유 → 복사 → '장소 모음' 탭의 '구글맵 링크로 바로 저장'에 붙여넣기\n안 갈 곳: 휴지통으로 (휴지통에서 되돌리기 가능)\n\n자세한 건 앱의 '사용법' 탭에 있어요!`;
 }
 function renderGuide(){const t=$('#guideText');if(document.activeElement!==t)t.value=guideMsg()}
 function renderSettings(){
