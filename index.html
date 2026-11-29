@@ -1,41 +1,42 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>2026 도쿄여행단</title>
 <meta name="tyo-api" content="https://script.google.com/macros/s/AKfycbwbhgR2F2gGjOuGxm--Ux91qnvrOpIvT5G3G_vHTTOp9rUYGwIvpGrZh2oaS0YhavdDkg/exec">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;family=IBM&#43;Plex&#43;Sans&#43;KR:wght@400;500;600;700&amp;display=swap">
 <style>
-/* Layout: a winter-night Tokyo travel notebook. Indigo (藍) band up top strung with illumination lights,
-   cool paper below; themes keep their own pin colors; days are routes. Single column with sticky tab bar. */
+ 
 :root{
-  --bg:#F2F3F7; --surface:#FFFFFF; --ink:#171B2F; --muted:#5D6277; --rule:#E0E2EB;
-  --accent:#3448A8; --accent-ink:#FFFFFF; --soft:#E9ECF8;
-  --gold:#B07A1F; --gold-soft:#F6EEDC;
-  --hero:#1C2456; --hero-2:#2C3A86; --hero-ink:#F5F1E6; --hero-muted:#B9BEDC; --light:#FFD98A;
+  --bg:#F4F5F8; --surface:#FFFFFF; --ink:#1E2230; --muted:#5F6676; --rule:#E2E5EC;
+  --accent:#3550B0; --accent-ink:#FFFFFF; --soft:#EEF1FA;
+  --gold:#C2571A; --gold-soft:#FDF0E6;
+  --hero:#2E3F8F; --hero-2:#4559B8; --hero-ink:#FFFFFF; --hero-muted:#D0D6F0; --light:#FFD27A;
+  --dot:transparent; --tape:transparent; --tape2:transparent; --hl:#E6EBFA;
   --shadow:0 1px 2px rgba(23,27,47,.05),0 6px 20px rgba(23,27,47,.05);
   --good:#1F8A4C; --warn:#B26A00; --bad:#B4323A;
   --l-food:#F39700; --l-cafe:#E60012; --l-sight:#8A9BA5; --l-shop:#8F76D6; --l-play:#00AC9B; --l-night:#9C5E31; --l-trip:#0D5BA8;
   --water:#D8E3F2; --c-food:#E4572E; --c-cafe:#9A5B2E; --c-sight:#0A8F94; --c-shop:#7653D3; --c-baby:#D9468F; --c-pet:#2A78C8; --on-pin:#FFFFFF; --m-h:#8B989F; --m-e:#B6007A; --m-g:#F39700; --m-y:#B08D4F; --m-t:#D9043F; --lm:#7D7066; --land:#FCFCFE; --park:#DCEBD5; --road:#E9ECEF; --jr:#80C241; --zone:rgba(52,72,168,.06);
-  --f-display:"Hahmlet","IBM Plex Sans KR",Georgia,serif;
+  --f-display:"Jua","Gaegu",system-ui,sans-serif;
   --f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-mono:"IBM Plex Sans KR",system-ui,sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0D1020; --surface:#161A2D; --ink:#E9EBF4; --muted:#9BA1BA; --rule:#272C44;
-  --accent:#93A3F5; --accent-ink:#0D1020; --soft:#1E2445;
-  --gold:#E2B65C; --gold-soft:#2C2616;
-  --hero:#141A3E; --hero-2:#232E6E; --hero-ink:#F5F1E6; --hero-muted:#A7AED3; --light:#FFD98A;
+  --bg:#111318; --surface:#1A1D24; --ink:#ECEEF3; --muted:#A0A6B4; --rule:#2B2F39;
+  --accent:#8FA6F5; --accent-ink:#0F1220; --soft:#222838;
+  --gold:#F2A36B; --gold-soft:#2E2419;
+  --hero:#1E2650; --hero-2:#2C3878; --hero-ink:#FFFFFF; --hero-muted:#B8C0E6; --light:#FFD27A;
+  --dot:transparent; --tape:transparent; --tape2:transparent; --hl:#262F4A;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   --good:#4CC27E; --warn:#E3A23B; --bad:#E2646B;
   --l-food:#FFAA2B; --l-cafe:#FF4A55; --l-sight:#A9BAC4; --l-shop:#A993EE; --l-play:#2CCFBD; --l-night:#C88552; --l-trip:#5A9BE8;
   --water:#101A33; --c-food:#FF7D57; --c-cafe:#D9A070; --c-sight:#3CC9CC; --c-shop:#A98EF2; --c-baby:#FF7DB8; --c-pet:#6AAEF5; --on-pin:#0F1216; --m-h:#B7C4CB; --m-e:#E34BAA; --m-g:#FFAD33; --m-y:#D6B77B; --m-t:#FF5C7E; --lm:#B6AA9F; --land:#1A1F33; --park:#1D3324; --road:#2A3048; --jr:#6FAE3A; --zone:rgba(140,158,242,.10);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0D1020; --surface:#161A2D; --ink:#E9EBF4; --muted:#9BA1BA; --rule:#272C44;
-  --accent:#93A3F5; --accent-ink:#0D1020; --soft:#1E2445;
-  --gold:#E2B65C; --gold-soft:#2C2616;
-  --hero:#141A3E; --hero-2:#232E6E; --hero-ink:#F5F1E6; --hero-muted:#A7AED3; --light:#FFD98A;
+  --bg:#111318; --surface:#1A1D24; --ink:#ECEEF3; --muted:#A0A6B4; --rule:#2B2F39;
+  --accent:#8FA6F5; --accent-ink:#0F1220; --soft:#222838;
+  --gold:#F2A36B; --gold-soft:#2E2419;
+  --hero:#1E2650; --hero-2:#2C3878; --hero-ink:#FFFFFF; --hero-muted:#B8C0E6; --light:#FFD27A;
+  --dot:transparent; --tape:transparent; --tape2:transparent; --hl:#262F4A;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   --good:#4CC27E; --warn:#E3A23B; --bad:#E2646B;
   --l-food:#FFAA2B; --l-cafe:#FF4A55; --l-sight:#A9BAC4; --l-shop:#A993EE; --l-play:#2CCFBD; --l-night:#C88552; --l-trip:#5A9BE8;
@@ -57,41 +58,42 @@ button,input,select,textarea{font:inherit;color:inherit}
 .small{font-size:13px}
 .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
-/* header */
+ 
 .hero{position:relative;overflow:hidden;border-radius:20px;color:var(--hero-ink);background:
-  radial-gradient(120% 90% at 100% 0%,var(--hero-2) 0%,transparent 60%),var(--hero);padding:30px 22px 22px}
-.hero::before{content:"";position:absolute;inset:0 0 auto;height:46px;pointer-events:none;opacity:.9;
+  radial-gradient(120% 90% at 100% 0%,var(--hero-2) 0%,transparent 60%),var(--hero);padding:20px 20px 14px}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:30px;pointer-events:none;opacity:.9;
   background:radial-gradient(circle at 9px 15px,var(--light) 0 2.2px,transparent 3.2px) 0 0/34px 46px,
              radial-gradient(circle at 26px 27px,var(--light) 0 1.6px,transparent 2.6px) 0 0/34px 46px;
   -webkit-mask:linear-gradient(#000 20%,transparent);mask:linear-gradient(#000 20%,transparent)}
-.hero::after{content:"東京";position:absolute;right:-6px;bottom:-30px;font-family:var(--f-display);font-weight:700;font-size:150px;line-height:1;color:var(--hero-ink);opacity:.06;pointer-events:none}
-.hero-in{position:relative;display:flex;flex-wrap:wrap;gap:18px 24px;align-items:flex-end;justify-content:space-between}
-.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;color:var(--light);margin-bottom:8px}
+.hero::after{content:"東京";position:absolute;right:-6px;bottom:-30px;font-family:var(--f-display);font-weight:700;font-size:96px;line-height:1;color:var(--hero-ink);opacity:.05;pointer-events:none}
+.hero-in{position:relative;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;color:var(--light);margin-bottom:4px}
+.hero h1{font-size:clamp(22px,4.6vw,30px)}
 .hero h1{color:var(--hero-ink)}
-.hero .meta{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;color:var(--hero-muted);font-size:14px}
+.hero .meta{display:flex;gap:4px 12px;flex-wrap:wrap;margin-top:4px;color:var(--hero-muted);font-size:14px}
 .hero .meta a{color:var(--hero-ink);text-underline-offset:3px}
-.members{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.members{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .members span{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--hero-ink)}
-.hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.dday{font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1;color:var(--light);text-align:right}
+.hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dday{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1;color:var(--light);text-align:right}
 .dday small{display:block;font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--hero-muted);margin-top:4px;letter-spacing:0}
 .me{display:flex;align-items:center;gap:8px}
 .me .label{color:var(--hero-muted)}
 .me select{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:var(--hero-ink);font-weight:600}
 .me select option{color:#171B2F;background:#fff}
 .guide-link{color:var(--hero-ink);font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
-@media (max-width:560px){.hero{padding:28px 18px 18px}.hero-side{align-items:flex-start;width:100%;flex-direction:row;justify-content:space-between}.dday{text-align:left}}
+@media (max-width:560px){.hero-side{align-items:flex-end}.hero{padding:16px 16px 12px;border-radius:16px}.members,.eyebrow{display:none}.hero-in{flex-wrap:nowrap;align-items:flex-start}.hero-side{gap:6px}.dday{font-size:20px}.dday small{display:none}.me .label{display:none}.me select{padding:6px 8px;font-size:13px}.hero .meta{font-size:12.5px}.guide-link{display:none}}
 
-/* nav */
+ 
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin:14px 0 16px;padding-block:10px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule)}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs button{flex:none;border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
+nav.tabs button{flex:none;border:0;background:transparent;padding:8px 14px;font-size:15px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
 nav.tabs button:hover{color:var(--ink);background:var(--soft)}
 nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 nav.tabs .count{font-family:var(--f-mono);font-size:11px;margin-left:4px;opacity:.75}
 
-/* line chips */
+ 
 .lines{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer;font-weight:500}
 .chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
@@ -100,7 +102,7 @@ nav.tabs .count{font-family:var(--f-mono);font-size:11px;margin-left:4px;opacity
 .sta.big{min-width:44px;height:44px;border-width:4px;border-radius:10px;font-size:12px;flex-direction:column;gap:1px}
 .sta.big b{font-size:15px}
 
-/* panels & cards */
+ 
 .panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
 .group{margin-top:22px}
 .group-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -111,7 +113,7 @@ nav.tabs .count{font-family:var(--f-mono);font-size:11px;margin-left:4px;opacity
 .card-top{display:flex;gap:10px;align-items:flex-start}
 .card-top .t{min-width:0;flex:1}
 .card-top h3{overflow-wrap:anywhere}
-.note{font-size:13px;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap}
+.note{font-size:13.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .spread{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink);letter-spacing:.02em}
@@ -127,7 +129,7 @@ nav.tabs .count{font-family:var(--f-mono);font-size:11px;margin-left:4px;opacity
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 select.mini,input.mini{padding:4px 6px;border:1px solid var(--rule);border-radius:7px;background:var(--surface);font-size:13px}
 
-/* votes */
+ 
 .voters{display:flex;gap:4px;flex-wrap:wrap}
 .voter{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
 .voter.yes{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
@@ -140,7 +142,7 @@ select.mini,input.mini{padding:4px 6px;border:1px solid var(--rule);border-radiu
 .rank .body{min-width:0}
 @media (max-width:560px){.rank{grid-template-columns:auto 1fr}.rank .acts{grid-column:1/-1}}
 
-/* forms */
+ 
 form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}
 form.add label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);font-weight:500;min-width:0}
 form.add input,form.add select,form.add textarea{padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);width:100%;min-width:0}
@@ -151,7 +153,7 @@ details.adder>summary::before{content:"+";display:inline-grid;place-items:center
 details.adder[open]>summary::before{content:"–"}
 details.adder[open]>summary{margin-bottom:12px}
 
-/* plan */
+ 
 .day{margin-top:16px}
 .day-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
 .route{position:relative;padding-left:30px}
@@ -164,7 +166,7 @@ details.adder[open]>summary{margin-bottom:12px}
 .hotel{border-style:dashed}
 .empty{border:1px dashed var(--rule);border-radius:var(--r);padding:16px;text-align:center;color:var(--muted);font-size:14px}
 
-/* shop */
+ 
 .price{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}
 .krw{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .price-in{width:110px}
@@ -203,6 +205,8 @@ details.adder[open]>summary{margin-bottom:12px}
 .st-l.xs{font-weight:600;fill:var(--muted)}
 .zone-l.nb{font-size:13px;fill:var(--muted);font-weight:700}
 .zjump{cursor:pointer}.zjump text{pointer-events:auto}
+.zjump:hover .zone-l{fill:var(--accent)}
+.zone-c:hover{fill:rgba(52,72,168,.14)}
 .zoombar{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-bottom:8px;margin-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .zoombar .btn{white-space:nowrap;flex:none}
 .zoombar .lbl{font-size:12px;color:var(--muted);white-space:nowrap;flex:none}
@@ -273,9 +277,50 @@ details.fold[open]>summary{margin-bottom:12px}
 .status{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;z-index:20;max-width:calc(100% - 32px)}
 .banner{background:var(--soft);border-radius:var(--r);padding:12px 16px;font-size:13.5px;margin-bottom:12px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent)}
 .hint{font-size:12px;color:var(--muted)}
+.dkrow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.dkrow:last-child{border-bottom:0}
+.dkrow .t{flex:1;min-width:0}
+.dkrow .pr{text-align:right;font-weight:600;white-space:nowrap}
+.dkrow .krw{font-weight:400}
+.fold.pick>summary{flex-wrap:wrap;gap:4px 10px}
+.fold.pick>summary h2{margin:0}
+.fold.pick:not([open])>summary{margin:0}
+.jpn{font-size:12.5px;color:var(--accent);margin-top:1px}
+.star{color:var(--gold);font-weight:700;font-size:.85em}
+.ph{position:relative;margin:-14px -14px 4px;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:var(--soft);aspect-ratio:16/9;max-width:none}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .cap{position:absolute;right:6px;bottom:5px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:6px}
+.mappop .ph{margin:-12px -14px 2px;border-radius:14px 14px 0 0;aspect-ratio:21/9}
+.ptag{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:12px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:999px;padding:2px 9px 2px 3px;white-space:nowrap}
+.card-top{flex-wrap:wrap}
+.mapbox{position:relative}
+#gmap .gm-lbl{background:rgba(255,255,255,.92);padding:1px 6px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.18);white-space:nowrap;font-family:"IBM Plex Sans KR",system-ui,sans-serif!important}
+#gmap .gm-lbl.sel{background:#3550B0;color:#fff!important}
+#gmap{height:min(68vh,620px);min-height:380px;border:1.5px solid var(--rule);border-radius:4px 12px 6px 10px;overflow:hidden}
+.mapbox.gm .mapwrap,.mapbox.gm .mapctl{display:none}
+.mapwrap svg{touch-action:pan-x pan-y}
+.mapwrap.zoomed svg{touch-action:none;cursor:grab}
+.mapctl{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.mapctl button{width:36px;height:36px;border-radius:10px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font-size:18px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center;padding:0}
+.mapctl button.rs{font-size:11px}
+.mappop{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px;display:grid;gap:8px;max-width:440px}
+.mappop .top{display:flex;gap:10px;align-items:flex-start}
+.mappop .t{flex:1;min-width:0}
+.pop-name{all:unset;cursor:pointer;font-weight:700;font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.pop-name:hover,.pop-name:focus-visible{color:var(--accent);text-decoration:underline}
+.pop-x{border:0;background:transparent;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 4px}
+.pinfo{margin:0;font-size:13.5px;background:var(--soft);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;line-height:1.45}
+.pinfo dt{font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;padding-top:1px}
+.pinfo dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.pinfo dd.tip{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.brandbar{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.brandbar::-webkit-scrollbar{display:none}
+.brandbar .lbl{flex:none;font-size:12px;font-weight:600;color:var(--gold)}
+.brandbar .chip{flex:none;padding:5px 12px;font-size:13px}
+.brandbar .chip[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:var(--gold-soft)}
 .moved{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 45%,transparent);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 .moved b{color:var(--gold)}
-/* guide */
+ 
 .welcome{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 .g-start{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
 .g-step{display:flex;gap:12px;align-items:flex-start}
@@ -361,6 +406,40 @@ details.fold[open]>summary{margin-bottom:12px}
 .hc.me{box-shadow:inset 0 0 0 1px var(--accent)}
 .vt td:first-child,.vt th:first-child{position:sticky;left:0;background:var(--surface);z-index:1;min-width:150px}
 .kq{font-size:12px;color:var(--muted);overflow-wrap:anywhere;border-left:3px solid var(--rule);padding-left:8px}
+
+ 
+body{font-size:15px;line-height:1.6;background:var(--bg)}
+h1,h2{font-family:var(--f-display);font-weight:400;letter-spacing:0}
+h1{font-size:clamp(26px,5.5vw,34px);line-height:1.2}
+h2{font-size:21px;line-height:1.3}
+h3{font-family:var(--f-body);font-weight:700;font-size:16px}
+.hero{border-radius:18px}
+.hero::before,.hero::after{display:none}
+.hero h1{color:var(--hero-ink);font-size:clamp(26px,6vw,34px);line-height:1.15}
+.dday{font-family:var(--f-display);font-weight:400;font-size:26px;color:var(--light)}
+nav.tabs button{font-size:15px;font-weight:600}
+.daytab b{font-family:var(--f-display);font-size:17px;font-weight:400}
+.price,.sum .v{font-family:var(--f-display);font-size:21px;font-weight:400}
+.zone-l{font-family:var(--f-display);font-weight:400;font-size:15px}
+.ph{aspect-ratio:16/10}
+.ph img{filter:none}
+.card h3{font-size:16.5px;line-height:1.35}
+ 
+.hint,.small,.label,.note,.pinfo,.pill,.voter,.krw,.mono,.count,.who,.info,.eyebrow,.meta,.members span,.jpn,.daytab span,.btn.sm,.ptag,.zone-pill,form.add label,input,select,textarea,.rec,.mappop .small,.cap,.dkrow .small,.fontsw button,.tbl,.status,.toast,#toast{font-family:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+.hint,.small{font-size:13px}.note{font-size:14px;line-height:1.6}.pinfo{font-size:14px}.pinfo dt{font-size:12.5px}.label{font-size:12px}
+.zone-n,.st-l,.pin-l,.road-l,.geo-l,.lm-l{font-family:"IBM Plex Sans KR",system-ui,sans-serif}
+.st-l{font-size:11.5px}.pin-l{font-size:12px}.geo-l{font-size:13px}.zone-n{font-size:11.5px}
+ 
+:root[data-font="gothic"]{--f-display:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;--f-body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;--f-mono:"IBM Plex Sans KR",system-ui,sans-serif}
+:root[data-font="gothic"] body{font-size:15px;line-height:1.6}
+:root[data-font="gothic"] h1,:root[data-font="gothic"] h2,:root[data-font="gothic"] .daytab b,:root[data-font="gothic"] .price,:root[data-font="gothic"] .dday,:root[data-font="gothic"] .zone-l{font-weight:700}
+:root[data-font="gothic"] h2{font-size:20px}:root[data-font="gothic"] nav.tabs button{font-size:15px}
+:root[data-font="gothic"] .hint,:root[data-font="gothic"] .small{font-size:13px}
+:root[data-font="gothic"] .note,:root[data-font="gothic"] .pinfo{font-size:13.5px}
+:root[data-font="gothic"] .pinfo dt{font-size:12px}
+.fontsw{flex:none;display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.1)}
+.fontsw button{white-space:nowrap;border:0;background:transparent;color:var(--hero-ink);font:inherit;font-size:13px;padding:3px 10px;cursor:pointer}
+.fontsw button[aria-pressed="true"]{background:var(--hero-ink);color:var(--hero)}
 </style>
 
 <div class="wrap">
@@ -373,6 +452,7 @@ details.fold[open]>summary{margin-bottom:12px}
         <div class="members" id="tripMembers"></div>
       </div>
       <div class="hero-side">
+        <div class="fontsw" role="group" aria-label="글씨체"><button type="button" data-font-set="hand">둥근체</button><button type="button" data-font-set="gothic">고딕</button></div>
         <div class="dday" id="dday"></div>
         <label class="me small"><span class="label">나는</span>
           <select id="meSel" aria-label="나는 누구"></select>
@@ -396,15 +476,16 @@ details.fold[open]>summary{margin-bottom:12px}
   <div id="welcome" class="banner welcome" hidden><span><b>처음 오셨나요?</b> 1분이면 쓰는 법을 알 수 있어요.</span><span class="row"><button class="btn sm primary" type="button" data-guide-open>사용법 보기</button><button class="btn sm ghost" type="button" data-guide-close>닫기</button></span></div>
   <div id="banner" class="banner" hidden></div>
 
-  <!-- MAP -->
+  
   <section data-view="map" hidden>
     <div class="maptools">
       <div class="row" id="mapCats"></div>
-      <div class="row" style="gap:12px"><label class="check"><input type="checkbox" id="showMetro" checked>지하철 노선</label><label class="check"><input type="checkbox" id="showLm" checked>랜드마크</label><label class="check"><input type="checkbox" id="pickOnly">확정한 곳만</label></div>
+      <div class="row" style="gap:12px"><label class="check"><input type="checkbox" id="pickOnly">확정한 곳만</label></div>
     </div>
+    <div class="brandbar" id="mapBrands" aria-label="브랜드 매장 찾기"></div>
     <div class="daytabs" id="mapDays" style="margin-bottom:10px"></div>
     <div class="zoombar" id="mapZoomBar"></div>
-    <div class="mapwrap" id="mapWrap"></div>
+    <div class="mapbox" id="mapBox"><div id="gmap" hidden></div><div class="mapwrap" id="mapWrap"></div><div class="mapctl" aria-label="지도 확대·축소"><button type="button" data-mz="in" aria-label="지도 확대">+</button><button type="button" data-mz="out" aria-label="지도 축소">−</button><button type="button" class="rs" data-mz="reset" aria-label="지도 원래대로">전체</button></div><div class="mappop" id="mapPop" hidden></div></div>
     <div class="spread" style="margin-top:8px"><div class="legend" id="legend"></div><span class="hint" id="mapHint"></span></div>
     <div class="panel sec" id="mapRoute" hidden></div>
     <div class="mapgrid">
@@ -414,7 +495,7 @@ details.fold[open]>summary{margin-bottom:12px}
     <div class="panel sec" id="offMap"></div>
   </section>
 
-  <!-- PLACES -->
+  
   <section data-view="places" hidden>
     <div class="panel" id="quickAdd" style="margin-bottom:12px">
       <div class="spread"><h3>구글맵 링크로 바로 저장</h3><span class="hint">구글맵 앱에서 공유 → 복사한 걸 그대로 붙여넣어요</span></div>
@@ -448,12 +529,12 @@ details.fold[open]>summary{margin-bottom:12px}
     </details>
     <div class="lines" id="themeFilter" style="margin-top:16px"></div>
     <div class="lines" id="subFilter" hidden></div>
-    <div class="row" style="margin:-4px 0 12px;gap:12px"><span class="label">지역</span><select class="mini" id="zoneFilter" aria-label="지역으로 거르기"></select><label class="check"><input type="checkbox" id="recOnly">나에게 추천된 곳만</label><label class="check"><input type="checkbox" id="hidePicked">일정에 담긴 곳 숨기기</label><span class="seg" role="group" aria-label="보기 방식"><button type="button" data-pview="compact">간단히</button><button type="button" data-pview="full">자세히</button></span></div>
+    <div class="row" style="margin:-4px 0 12px;gap:12px"><span class="label">지역</span><select class="mini" id="zoneFilter" aria-label="지역으로 거르기"></select><label class="check"><input type="checkbox" id="mineOnly">내 관심 장소만</label><label class="check"><input type="checkbox" id="recOnly">나에게 추천된 곳만</label><label class="check"><input type="checkbox" id="hidePicked">일정에 담긴 곳 숨기기</label><span class="seg" role="group" aria-label="보기 방식"><button type="button" data-pview="compact">간단히</button><button type="button" data-pview="full">자세히</button></span></div>
     <div id="placesList"></div>
     <div class="trashbox" data-trash="places"></div>
   </section>
 
-  <!-- VOTE -->
+  
   <section data-view="vote" hidden>
     <div class="spread" style="margin-bottom:10px">
       <p class="muted small" style="margin:0">가고 싶은 곳에 표를 주세요. 표 수로 ★꼭 가자 · 가고 싶음 · 한 명만 · 아직 0표로 묶여요. 바로 <b>＋ 일정</b>으로 날짜에 넣을 수도 있어요.</p>
@@ -462,7 +543,7 @@ details.fold[open]>summary{margin-bottom:12px}
     <div class="panel" id="voteList"></div>
   </section>
 
-  <!-- PLAN -->
+  
   <section data-view="plan" hidden>
     <div class="daytabs" id="dayTabs"></div>
     <div id="planOverview"></div>
@@ -483,7 +564,7 @@ details.fold[open]>summary{margin-bottom:12px}
     <div class="panel sec" id="unassigned"></div>
   </section>
 
-  <!-- SHOP -->
+  
   <section data-view="shop" hidden>
     <div class="sum" id="shopSum"></div>
     <details class="adder panel" id="addItemBox" style="margin-top:12px">
@@ -497,6 +578,8 @@ details.fold[open]>summary{margin-bottom:12px}
         <div class="row wide"><button class="btn primary" type="submit">추가</button><span class="hint">가격을 모르면 비워두고 카드의 검색 버튼으로 찾아보세요.</span></div>
       </form>
     </details>
+    <div class="panel sec" id="donkiBox"></div>
+    <div class="panel sec" id="cvBox"></div>
     <div class="group">
       <div class="group-head"><h2>쇼핑 리스트</h2></div>
       <div class="row" id="shopFilter" style="margin-bottom:6px"></div>
@@ -511,7 +594,7 @@ details.fold[open]>summary{margin-bottom:12px}
     <div class="trashbox" data-trash="items"></div>
   </section>
 
-  <!-- INFO -->
+  
   <section data-view="info" hidden>
     <div id="infoSections"></div>
     <div class="panel sec">
@@ -525,7 +608,7 @@ details.fold[open]>summary{margin-bottom:12px}
     </div>
   </section>
 
-  <!-- SETTINGS -->
+  
   <section data-view="settings" hidden>
     <form class="add panel" id="tripForm">
       <label class="wide">여행 이름<input id="sTitle"></label>
@@ -548,7 +631,7 @@ details.fold[open]>summary{margin-bottom:12px}
     </div>
   </section>
 
-  <!-- GUIDE -->
+  
   <section data-view="guide" hidden>
     <div class="panel">
       <div class="label">처음 1분</div>
@@ -577,7 +660,7 @@ details.fold[open]>summary{margin-bottom:12px}
         <li>기본은 <span class="kbd">간단히</span> 보기(한 줄씩). 줄을 누르면 자세한 정보가 펼쳐져요</li>
       </ul></div>
       <div class="panel g-tab"><h3>후보 투표</h3><ul>
-        <li>내 이름 버튼을 누르면 투표, 한 번 더 누르면 취소</li>
+        <li>내 이름 버튼을 누르면 투표 + <b>내 관심 장소</b>에 추가, 한 번 더 누르면 취소</li>
         <li><b>내 표만</b> 바꿀 수 있어요. 다른 사람 이름은 눌러도 안 바뀌어요</li>
         <li>표가 많은 순서로 정렬돼요. 함께 정하면 <span class="kbd">확정</span>으로 바꿔요</li>
       </ul></div>
@@ -659,7 +742,79 @@ const ZONES=[
   {k:'west',name:'나카노·키치조지',lat:35.703,lng:139.644},
 ];
 const MENUS=['스시','라멘','야키니쿠·고기','텐푸라','장어','스키야키','양식','카레','중식','피자','몬자','소바','이자카야·바','시장·식당가','디저트','커피','말차·차','킷사텐','기타'];
-const SCATS=['백화점·쇼핑몰','쇼핑 거리','패션·잡화','신발·스포츠','명품','안경','그릇·리빙','아기·키즈','문구·수예','식품·마트','생활·드럭','뷰티·향','캐릭터·굿즈','반려동물','기타'];
+ 
+const DONKI=[
+['간식','블렌디 포션 커피','AGF',450,'얼음물·우유에 부으면 바로 아이스커피, 캡슐 머신 불필요',1],
+['간식','우지 말차라떼 포션','네슬레',450,'가루 뭉침 없이 우유에 섞기만 하면 진한 말차라떼'],
+['간식','캬베츠노 우마타레 (양배추 소스)','',400,'양배추에 뿌리면 이자카야 기본 안주, 고기와도 잘 맞음',1],
+['간식','먹는 라유 (마늘 라유)','모모야',450,'바삭한 마늘 플레이크 고추기름, 밥·만두·짜파게티 만능',1],
+['간식','큐우리노 우마타레','',400,'오이 탕탕이에 뿌리는 새콤고소 드레싱'],
+['간식','시오콘부 (다시마채)','쿠라콘',300,'알리오올리오 등 파스타에 넣으면 감칠맛'],
+['간식','노리타마 후리카케·오차즈케','마루미야·나가타니엔',300,'밥친구 스테디셀러'],
+['간식','TKG 계란밥 소스','돈키호테 PB',300,'돈키 자체 상품, 계란밥 전용'],
+['간식','돈베이 키츠네 우동 / 컵라면','닛신',250,'큰 유부 컵우동, 컵누들 시푸드·UFO 야키소바 등'],
+['간식','타케노코노사토','메이지',250,'초코송이 상위호환, 쿠키 바닥이 바삭'],
+['간식','블랙썬더 미니바 (봉지)','유라쿠제과',400,'나눠 주기 좋은 초코바'],
+['간식','가르보 / 샤샤 말차','메이지·롯데',300,'한입 초코 과자'],
+['간식','포테이토칩 우스시오','칼비',150,'옅은 소금맛, 맥주 안주'],
+['간식','자가리코 샐러드 L','칼비',180,'컵 스낵 스테디셀러'],
+['간식','컨트리맘 마이스터즈 뉴욕치즈케이크','후지야',400,'치즈케이크 맛 쿠키'],
+['간식','베이크 크리미치즈','모리나가',250,'구운 치즈 초콜릿'],
+['간식','루베라','부르봉',300,'고급 쿠크다스 같은 롤쿠키'],
+['간식','흑당 카린토','탑밸류',250,'맛동산 느낌'],
+['간식','코로로 (시미즈백도)','UHA',150,'과즙 젤리 캔디'],
+['간식','빅 푸친푸린','글리코',200,'큰 푸딩'],
+['간식','킬레이트 레몬 MUKUMI / 이로하스 모모','',180,'붓기 관리 레몬 음료 / 복숭아 물'],
+['간식','가쿠빈 위스키 (700ml)','산토리',2000,'하이볼용'],
+['뷰티','우루리스 헤어오일','ululis',1540,'곱슬·부스스한 머리 정돈 (극손상모는 블랙)',1],
+['뷰티','크리미 바디 스크럽','도브',1100,'입자가 고와 자극 적은 각질 케어, 복숭아·금목서 향',1],
+['뷰티','쌩얼 파우더','클럽',1500,'바르고 자도 되는 파우더, 유분·모공 커버',1],
+['뷰티','모아립 (구순염 치료 립)','시세이도',1200,'갈라진 입술용 의약품 립, 컬러 립밤도 함께',1],
+['뷰티','더 바디 인샤워 로션 (금목서)','비오레 U',900,'젖은 몸에 바르고 바로 닦는 바디로션'],
+['뷰티','클렌징밤 블랙 리페어','DUO',3960,'피지·모공 관리, 진한 메이크업도 녹임'],
+['뷰티','슈퍼 VC100 마스크팩','퀄리티퍼스트',1980,'비타민 모공·보습 팩'],
+['뷰티','이하다 나이트팩','시세이도',1800,'건조·민감 피부 수면팩'],
+['뷰티','UV 에어리 홀드 크림','비오레',1200,'끈적임 없고 화장 안 밀리는 선크림'],
+['뷰티','니베아 크림 (파란통)','니베아',500,'꾸덕한 고보습 크림'],
+['뷰티','오시리 힙케어 솝','코이스루',1400,'복숭아 모양 엉덩이 케어 비누'],
+['의약품','리세 콘택트 / 충혈 안약','로토',600,'렌즈 착용 중 점안 가능, 화한 충혈 완화 안약',1],
+['의약품','브레스케어 캡슐 (스트롱 민트)','고바야시',450,'냄새 강한 식사 후 삼키는 입냄새 캡슐',1],
+['의약품','오타이산 분포 S','오타이산',1300,'과식·소화불량 위장약'],
+['의약품','록소닌 EX 테이프','다이이치산쿄',1500,'근육통·어깨 결림용 강한 소염 파스'],
+['의약품','클린덴탈 치약','다이이치산쿄',1000,'잇몸·치석 케어'],
+['의약품','트라벨루민 츄롭','',900,'아이용 캔디형 멀미약'],
+['의약품','헤파리제 플러스 2','제리아',2000,'간 기능·피로 회복'],
+['의약품','콘드로이친 ZS','제리아',3500,'관절 건강, 부모님 선물'],
+['의약품','벌레 물림 패치 (호빵맨)','',400,'붙이면 가려움·붓기 완화'],
+['의약품','용각산 목캔디','용각산',200,'목 많이 쓰는 날'],
+['의약품','케어리브 T형 손가락 밴드','니치반',400,'손끝 상처에 들뜨지 않게'],
+['의약품','아기 고릴라 종아리 압박 밴드','도시샤',1500,'부은 다리 피로 완화 (강도별)'],
+['아이디어용품','에리소데 (바르는 얼룩 제거제)','라이온 나녹스',400,'음식물·목 때에 톡톡 바르면 지워짐',1],
+['아이디어용품','1적 소슈겐 (변기 방향제)','고바야시',400,'변기에 1~2방울, 매너 방향제',1],
+['아이디어용품','큐큐토 / 조이 W제균 세제','',300,'적은 양으로 기름때 제거',1],
+['아이디어용품','피타 마스크','',450,'스펀지 재질, 귀 안 아프고 세척 재사용',1],
+['아이디어용품','사란랩','아사히',300,'깔끔하게 잘리고 밀착력 좋은 랩'],
+['아이디어용품','일본 칫솔 (아기 칫솔 포함)','',250,'헤드가 작아 어금니까지 편함, 연령별 세분화'],
+['아이디어용품','오쿠치 / 프로폴린스 스틱','',450,'물 없이 쓰는 휴대용 스틱 가글'],
+['아이디어용품','일본 명탕 입욕제','바스크린',800,'온천 14곳 물색·효능 재현']
+];
+const DONKI_NO=['Somewhere Outside 등 브랜드 의류: 국내 할인가가 더 쌀 수 있어 결제 전 최저가 확인','페어 아크네 크림 W: 효과 모르겠다는 후기 많음','인후염 스프레이(노도누루): 국내 목 스프레이가 낫다는 의견','모모야 고향데스요: 호불호 극명','클리어턴 키나루 마스크: 진정 효과 아쉽다는 평','동전파스·샤론파스: 열감·알레르기 주의'];
+const DK_SCAT={'간식':'돈키 간식','뷰티':'돈키 뷰티','의약품':'돈키 의약품','아이디어용품':'돈키 아이디어용품'};
+ 
+const CONVINI=[
+['세븐일레븐','나나치키',null,'시그니처 치킨, 바삭한 식감',1],['세븐일레븐','타마고 샌드위치',null,'3사 중 가장 두껍고 꽉 찬 계란 샌드'],['세븐일레븐','콘마요빵',160,'핫도그번+콘치즈, 데우면 더 맛있음'],['세븐일레븐','키미다케노 푸딩',null,'바닐라 커스터드가 진한 푸딩',1],['세븐일레븐','유자 레몬 사이다',null,'덜 달고 유자향 나는 자체 탄산'],['세븐일레븐','반숙계란 주먹밥',180,'반숙 노른자+간장 밥'],
+['로손','크림 브륄레 아이스크림',null,'카라멜 코팅 아래 바닐라 아이스',1],['로손','모찌롤 / 프리미엄 롤케이크',null,'여행자 구매 1순위급, 냉장 필수라 현지에서',1],['로손','가라아게군',248,'계산대 옆 치킨'],['로손','모찌초코빵',127,'데우면 초코가 녹음'],['로손','딸기 시즌 한정 디저트',null,'겨울~초봄 한정: 딸기 크림 와플·치즈케이크 크레이프·딸기롤'],['로손','말차 모찌롤 · 모찌뿌요 · 커스터드 쿠키 슈',null,'함께 많이 언급된 디저트'],['로손','고디바 100주년 콜라보 디저트',356,'쿠키슈·크레페 등 6종, 12월 판매 여부 확인'],
+['패밀리마트','파미치키',180,'대표 치킨',1],['패밀리마트','수플레 푸딩',null,'푸딩 위에 수플레 케이크',1],['패밀리마트','명란크림파스타',530,'생면, 파스타류가 3사 중 강함'],['패밀리마트','즉석 튀김 / 츠쿠네구시',160,'야식·안주용'],['패밀리마트','홋카이도 멜론빵',null,''],['패밀리마트','피자호빵 (겨울) · 소금 고등어 오니기리',null,'함께 언급된 메뉴'],
+['공통','푸칭 푸딩 / 까치우유 푸딩',null,'글리코·오하요'],['공통','유키미다이후쿠',null,'찹쌀떡 아이스, 시즌마다 신맛'],['공통','돈베이 키츠네 우동',null,'큰 유부 컵우동'],['공통','오니기리 (토로사바·반숙계란·낫토)',null,'삼각김밥 기본템'],['공통','아사히 수퍼드라이',null,'한국 대비 약 절반 가격'],['공통','야마자키 하이볼 · 호로요이 · 잭콕',null,'숙소 술자리용'],['공통','UFO 야키소바 · 쟈가리코',null,''],['공통','PINO · R-1 · 오이오차 · 우롱차 · 이모켄피',null,'같이 언급된 간식·음료']
+];
+const CV_TIP={'세븐일레븐':'식사·샌드위치·도시락·푸딩이 강함 (아침·점심 대용)','로손':'디저트 편의점, 시즌 한정 디저트가 강함','패밀리마트':'핫스낵·치킨·파스타 (야식·안주)','공통':'3사 어디서나'};
+ 
+const JPN={'블렌디 포션 커피':'ブレンディ ポーション','우지 말차라떼 포션':'ネスレ 宇治抹茶ラテ ポーション','캬베츠노 우마타레 (양배추 소스)':'キャベツのうまたれ','먹는 라유 (마늘 라유)':'桃屋 辛そうで辛くない少し辛いラー油','큐우리노 우마타레':'きゅうりのうまたれ','시오콘부 (다시마채)':'くらこん 塩こんぶ','노리타마 후리카케·오차즈케':'丸美屋 のりたま / 永谷園 お茶づけ海苔','TKG 계란밥 소스':'卵かけご飯のたれ','돈베이 키츠네 우동 / 컵라면':'日清 どん兵衛 きつねうどん','타케노코노사토':'明治 たけのこの里','블랙썬더 미니바 (봉지)':'ブラックサンダー ミニバー','가르보 / 샤샤 말차':'明治 ガルボ','포테이토칩 우스시오':'カルビー ポテトチップス うすしお味','자가리코 샐러드 L':'じゃがりこ サラダ Lサイズ','컨트리맘 마이스터즈 뉴욕치즈케이크':'カントリーマアム ニューヨークチーズケーキ','베이크 크리미치즈':'森永 ベイク クリーミーチーズ','루베라':'ブルボン ルーベラ','흑당 카린토':'黒糖かりんとう','코로로 (시미즈백도)':'UHA味覚糖 コロロ 清水白桃','빅 푸친푸린':'グリコ BIGプッチンプリン','킬레이트 레몬 MUKUMI / 이로하스 모모':'キレートレモン MUKUMI / い・ろ・は・す もも','가쿠빈 위스키 (700ml)':'サントリー 角瓶',
+'우루리스 헤어오일':'ウルリス ヘアオイル','크리미 바디 스크럽':'ダヴ クリーミースクラブ','쌩얼 파우더':'クラブ すっぴんパウダー','모아립 (구순염 치료 립)':'資生堂 モアリップ','더 바디 인샤워 로션 (금목서)':'ビオレu ザ ボディ ぬれた肌に使うボディ乳液 金木犀','클렌징밤 블랙 리페어':'DUO ザ クレンジングバーム ブラックリペア','슈퍼 VC100 마스크팩':'クオリティファースト スーパーVC100 マスク','이하다 나이트팩':'イハダ 薬用ナイトパック','UV 에어리 홀드 크림':'ビオレUV エアリーホールドクリーム','니베아 크림 (파란통)':'ニベアクリーム 青缶','오시리 힙케어 솝':'恋するおしり ヒップケアソープ',
+'리세 콘택트 / 충혈 안약':'ロート リセ コンタクト / 充血用目薬','브레스케어 캡슐 (스트롱 민트)':'小林製薬 ブレスケア ストロングミント','오타이산 분포 S':'太田胃散 分包','록소닌 EX 테이프':'ロキソニンEXテープ','클린덴탈 치약':'クリーンデンタル','트라벨루민 츄롭':'トラベルミン チュロップ','헤파리제 플러스 2':'ヘパリーゼプラスII','콘드로이친 ZS':'コンドロイチンZS錠','벌레 물림 패치 (호빵맨)':'かゆみ止めパッチ (アンパンマン)','용각산 목캔디':'龍角散 のどすっきり飴','케어리브 T형 손가락 밴드':'ケアリーヴ 指先用','아기 고릴라 종아리 압박 밴드':'ドウシシャ ゴリラ 着圧',
+'에리소데 (바르는 얼룩 제거제)':'ナノックス エリそで用','1적 소슈겐 (변기 방향제)':'小林製薬 一滴消臭元','큐큐토 / 조이 W제균 세제':'キュキュット / ジョイ W除菌','피타 마스크':'ピッタマスク','사란랩':'サランラップ','일본 칫솔 (아기 칫솔 포함)':'歯ブラシ','오쿠치 / 프로폴린스 스틱':'オクチレモン / プロポリンス','일본 명탕 입욕제':'バスクリン 日本の名湯',
+'나나치키':'ななチキ','유자 레몬 사이다':'ゆずレモンサイダー','말차 모찌롤 · 모찌뿌요 · 커스터드 쿠키 슈':'抹茶もち食感ロール / もちぷよ / クッキーシュー','타마고 샌드위치':'たまごサンド','콘마요빵':'コーンマヨパン','반숙계란 주먹밥':'半熟煮たまご おむすび','크림 브륄레 아이스크림':'クリームブリュレ アイス','모찌롤 / 프리미엄 롤케이크':'もち食感ロール / プレミアムロールケーキ','가라아게군':'からあげクン','딸기 시즌 한정 디저트':'いちごスイーツ (期間限定)','고디바 100주년 콜라보 디저트':'GODIVA コラボスイーツ','파미치키':'ファミチキ','수플레 푸딩':'スフレ・プリン','명란크림파스타':'明太子クリームパスタ','즉석 튀김 / 츠쿠네구시':'つくね串','홋카이도 멜론빵':'北海道メロンパン','피자호빵 (겨울) · 소금 고등어 오니기리':'ピザまん / 塩さば おにぎり','푸칭 푸딩 / 까치우유 푸딩':'プッチンプリン','유키미다이후쿠':'雪見だいふく','돈베이 키츠네 우동':'どん兵衛 きつねうどん','오니기리 (토로사바·반숙계란·낫토)':'おにぎり (とろさば・半熟卵・納豆)','아사히 수퍼드라이':'アサヒスーパードライ','야마자키 하이볼 · 호로요이 · 잭콕':'ハイボール / ほろよい / ジャックコーク','UFO 야키소바 · 쟈가리코':'日清焼そばU.F.O. / じゃがりこ','PINO · R-1 · 오이오차 · 우롱차 · 이모켄피':'ピノ / R-1 / お〜いお茶 / 烏龍茶 / 芋けんぴ'};
+const SCATS=['편의점','돈키 간식','돈키 뷰티','돈키 의약품','돈키 아이디어용품','백화점·쇼핑몰','쇼핑 거리','패션·잡화','신발·스포츠','명품','안경','그릇·리빙','아기·키즈','문구·수예','식품·마트','생활·드럭','뷰티·향','캐릭터·굿즈','반려동물','기타'];
 const subKey=p=>(p.theme==='food'||p.theme==='cafe')?(p.menu||'기타'):p.theme==='shop'?(p.scat||'기타'):'';
 const ZO=Object.fromEntries(ZONES.map(z=>[z.k,z]));
 const OFFZ={outer:'근교·시외',unknown:'위치 미정'};
@@ -680,7 +835,7 @@ function catIcon(cat,px,picked){return `<svg width="${px}" height="${px}" viewBo
 const DEFAULT_TRIP={title:'2026 도쿄여행단',start:'',days:4,rate:8.7,hotel:'',members:[{id:'m5',name:'수정'},{id:'m4',name:'세나'},{id:'m3',name:'수현'},{id:'m1',name:'은혜'}]};
 
 let db=null, places=[], items=[], checks=[], refs=[], info=null, trip={...DEFAULT_TRIP}, tripExists=false;
-let trashPlaces=[], trashItems=[], readOnly=false, mapDay=0, showMetro=true, showLm=true, openFold={}, planDay=1, planCat='all', planAll=false, planQ='', tab='map', subF='all', scatF='all', recOnly=false, themeF='all', zoneF='all', voteF='cand', shopF='all', mapCat='all', mapZone=null, mapPick=null, pickOnly=false;
+let trashPlaces=[], trashItems=[], readOnly=false, mapDay=0, showMetro=true, showLm=true, openFold={}, planDay=1, planCat='all', planAll=false, planQ='', tab='map', subF='all', scatF='all', recOnly=false, mineOnly=false, dkCat='간식', cvCat='세븐일레븐', mapBrand=null, themeF='all', zoneF='all', voteF='cand', shopF='all', mapCat='all', mapZone=null, mapPick=null, pickOnly=false;
 let me=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -698,7 +853,7 @@ function setPlaces(all){places=all.filter(p=>!p.trashed);trashPlaces=all.filter(
 function setItems(all){items=all.filter(i=>!i.trashed);trashItems=all.filter(i=>i.trashed)}
 function banner(msg){const b=$('#banner');b.textContent=msg||'';b.hidden=!msg}
 
-/* ---------- maps ---------- */
+ 
 function loc(p){return p.addr||[p.name,p.area,'Tokyo'].filter(Boolean).join(' ')}
 function mapUrl(p){return p.url||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc(p)))}
 function dirUrl(a,b,mode='transit'){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+mode}
@@ -708,7 +863,7 @@ function dayRouteUrl(stops){
   return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')+'&travelmode=walking';
 }
 
-/* ---------- derived ---------- */
+ 
 function stationCode(p){
   const t=TH[p.theme]||THEMES[0];
   const same=places.filter(x=>x.theme===p.theme).sort((a,b)=>(a.created||0)-(b.created||0)||a.id.localeCompare(b.id));
@@ -731,7 +886,7 @@ function dayDate(n){
   return (d.getMonth()+1)+'/'+d.getDate()+' ('+'일월화수목금토'[d.getDay()]+')';
 }
 
-/* ---------- writes ---------- */
+ 
 async function w(fn,ok){
   if(!db){toast(readOnly?'읽기 전용으로 보는 중이에요. 투표·저장은 Claude에 로그인한 멤버만 할 수 있어요.':'공유 저장소에 연결되지 않았어요. 로그인 상태를 확인해 주세요.');return}
   try{await fn();if(ok)toast(ok);return true}catch(e){
@@ -743,7 +898,7 @@ async function w(fn,ok){
 const upd=(col,id,data)=>w(()=>db.collection(col).doc(id).update(data));
 function needMe(){if(readOnly){toast('읽기 전용으로 보는 중이에요. 투표·저장은 Claude에 로그인한 멤버만 할 수 있어요.');return false}if(!me){toast('먼저 오른쪽 위에서 ‘나는’을 골라주세요.');$('#meSel').focus();return false}return true}
 
-/* ---------- render ---------- */
+ 
 let pending=false;
 function render(){
   const ae=document.activeElement;
@@ -766,6 +921,7 @@ function render(){
   if(tab==='settings') renderSettings();
   if(tab==='guide') renderGuide();
   renderSheet();
+  observePhotos();
   let gs=false;try{gs=!!localStorage.getItem('tyo.guideSeen')}catch(e){}
   $('#welcome').hidden=gs||tab==='guide';
   if(tab==='guide'){try{localStorage.setItem('tyo.guideSeen','1')}catch(e){}}
@@ -782,6 +938,7 @@ function renderHeader(){
   const mv=$('#moved'),mvGas=isGas&&!!trip.appUrl,mvOn=mvGas||(!isGas&&!API_URL&&!!target);mv.hidden=!mvOn;if(mvOn&&mv.dataset.on!==target){mv.dataset.on=target;mv.innerHTML=mvGas
     ?`<span><b>경고 문구 없는 새 주소가 생겼어요.</b> 데이터는 똑같아요. 홈 화면 바로가기를 새 주소로 바꿔 주세요.</span><a class="btn sm primary" href="${esc(trip.appUrl)}" target="_blank" rel="noopener">새 주소 열기</a>`
     :`<span><b>새 주소로 옮겼어요.</b> 이제 친구들과 함께 고치는 앱은 새 주소예요. 여기서 바꾼 내용은 새 앱에 반영되지 않아요.</span><a class="btn sm primary" href="${esc(target)}" target="_blank" rel="noopener">새 앱 열기</a>`}
+  const fm=document.documentElement.dataset.font==='gothic'?'gothic':'hand';document.querySelectorAll('[data-font-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fontSet===fm));
   const dd=$('#dday');if(trip.start){const t0=new Date(trip.start+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);const diff=Math.round((t0-now)/864e5),D=trip.days||1;
     dd.innerHTML=diff>0?`D-${diff}<small>출발까지</small>`:diff>-D?`Day ${1-diff}<small>여행 중</small>`:`다녀왔어요<small>${esc(dayDate(1))} 출발</small>`}else dd.innerHTML='';
   const sl=$('#sheetLink');if(trip.sheetUrl){sl.href=trip.sheetUrl;sl.hidden=false}else sl.hidden=true;
@@ -789,10 +946,8 @@ function renderHeader(){
   sel.innerHTML='<option value="">선택</option>'+trip.members.map(m=>`<option value="${esc(m.id)}"${m.id===me?' selected':''}>${esc(mName(m))}</option>`).join('');
 }
 
-function sta(p,big){
-  const t=TH[p.theme]||THEMES[0];const code=stationCode(p);
-  return big?`<span class="sta big" style="--c:${t.c}" aria-label="${esc(t.name)} ${code}"><span>${t.code}</span><b>${code.slice(2)}</b></span>`
-            :`<span class="sta" style="--c:${t.c}">${code}</span>`;
+function sta(p,big){const c=CATS.find(k=>k.k===catOf(p))||CATS[0];
+  return big?`<span class="ptag" style="--c:${c.c}">${catIcon(c.k,20,p.status==='pick')}${esc(c.name)}</span>`:catIcon(c.k,22,p.status==='pick');
 }
 function statusPill(p){
   if(p.status==='pick') return `<span class="pill pick">확정${p.day?' · Day '+p.day:''}</span>`;
@@ -1002,6 +1157,68 @@ function zoomSvg(zk,ps,cw){
 const shortNm=s=>{let t=s.replace(/\s*\([^)]*\)\s*/g,' ').trim();return t.length>13?t.slice(0,12)+'…':t};
 
 function mapPlaces(){return places.filter(p=>p.status!=='drop'&&(mapCat==='all'||catOf(p)===mapCat)&&(mapDay?(p.status==='pick'&&p.day===mapDay):(!pickOnly||p.status==='pick')))}
+
+/* ---------- 구글 지도 (Maps JavaScript API, 키는 서버 MAPS_KEY) ---------- */
+let GM=null;const GMS={markers:[],lines:[],sig:'',zoomKey:null};
+function gmLoad(){if(!canServer())return;callServer('getMapsKey').then(k=>{if(!k)return;window.gm_authFailure=()=>{GM=null;$('#mapBox').classList.remove('gm');$('#gmap').hidden=true;toast('구글 지도를 불러오지 못해 그림 지도로 보여요.')};
+  window.__gmInit=()=>{GM={map:new google.maps.Map($('#gmap'),{center:{lat:35.672,lng:139.745},zoom:12,clickableIcons:false,gestureHandling:'greedy',mapTypeControl:false,streetViewControl:false,fullscreenControl:true,styles:[{featureType:'poi.business',stylers:[{visibility:'off'}]}]})};new google.maps.TransitLayer().setMap(GM.map);GM.map.addListener('idle',gmLabels);GM.map.addListener('click',()=>{if(mapPick||mapBrand!=null){mapPick=null;mapBrand=null;render()}});if(tab==='map')renderMap()};
+  const sc=document.createElement('script');sc.src='https:\/\/maps.googleapis.com/maps/api/js?key='+encodeURIComponent(k)+'&callback=__gmInit&v=weekly&language=ko&region=JP';sc.async=true;sc.onerror=()=>window.gm_authFailure();document.head.appendChild(sc)}).catch(e=>console.error(e))}
+function cssv(str){const cs=getComputedStyle(document.documentElement);return str.replace(/var\((--[\w-]+)\)/g,(m,v)=>cs.getPropertyValue(v).trim()||'#888')}
+const GMI={};
+function gmIcon(cat,picked,dim){const k=cat+picked+dim+(document.documentElement.dataset.theme||'');if(!GMI[k]){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="-15 -15 30 30" opacity="${dim?.6:1}">${cssv(pinSvg(cat,picked))}</svg>`;GMI[k]={url:'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg),scaledSize:new google.maps.Size(30,30),anchor:new google.maps.Point(15,15),labelOrigin:new google.maps.Point(15,40)}}return GMI[k]}
+/* 확대했을 때만, 서로 겹치지 않는 장소 이름만 표시 */
+function gmLabels(){if(!GM)return;const m=GM.map,pr=m.getProjection(),z=m.getZoom();if(!pr||z==null)return;const sc=Math.pow(2,z);
+  const show=z>=14||(mapDay&&z>=13);const occ=[];const hit=r=>occ.some(o=>r[0]<o[0]+o[2]&&r[0]+r[2]>o[0]&&r[1]<o[1]+o[3]&&r[1]+r[3]>o[1]);
+  const mks=GMS.markers.filter(x=>x.__p);const px=x=>{const w=pr.fromLatLngToPoint(x.getPosition());return [w.x*sc,w.y*sc]};
+  mks.forEach(x=>{const [a,b]=px(x);occ.push([a-13,b-13,26,26])});
+  const pri=x=>(x.__p.id===mapPick?0:x.__p.status==='pick'?1:2)*100-Object.values(x.__p.votes||{}).filter(Boolean).length;
+  mks.slice().sort((a,b)=>pri(a)-pri(b)).forEach(x=>{const p=x.__p;let lab=null;
+    if(show&&!x.__ap){const t=(mapDay&&p.order?p.order+'. ':'')+shortNm(p.name);const w=[...t].reduce((s,c)=>s+(/[\u1100-\u9fff\uac00-\ud7af]/.test(c)?12.5:7.2),0)+12;const [a,b]=px(x);const r=[a-w/2,b+16,w,19];
+      if(!hit(r)){occ.push(r);lab={text:t,className:'gm-lbl'+(p.id===mapPick?' sel':''),color:'#1E2230',fontSize:'12px',fontWeight:'600'}}}
+    const cur=x.getLabel();if((cur&&cur.text)!==(lab&&lab.text)||(cur&&cur.className)!==(lab&&lab.className))x.setLabel(lab)})}
+function gmRender(vis){
+  const m=GM.map;const sig=[mapDay,mapCat,pickOnly,mapPick,vis.map(p=>p.id+p.status+(p.lat||'')).join(',')].join('|');
+  if(sig!==GMS.sig){GMS.sig=sig;GMS.markers.forEach(x=>x.setMap(null));GMS.lines.forEach(x=>x.setMap(null));GMS.markers=[];GMS.lines=[];
+    const cnt={};
+    vis.forEach(p=>{let pos,ap=false;if(p.lat&&p.lng)pos={lat:+p.lat,lng:+p.lng};else if(ZO[p.zone]){const i=cnt[p.zone]=(cnt[p.zone]||0)+1,a=i*2.4,r=.0012*Math.sqrt(i);pos={lat:ZO[p.zone].lat+r*Math.sin(a),lng:ZO[p.zone].lng+r*Math.cos(a)};ap=true}else return;
+      const mk=new google.maps.Marker({map:m,position:pos,icon:gmIcon(catOf(p),p.status==='pick',ap),title:p.name+(ap?' (위치 대략)':''),zIndex:p.id===mapPick?999:(p.status==='pick'?50:10),label:null});mk.__p=p;mk.__ap=ap;
+      mk.addListener('click',()=>{mapPick=p.id;mapBrand=null;if(ZO[p.zone])mapZone=p.zone;render()});GMS.markers.push(mk)});
+    const h=ST.roppongi;GMS.markers.push(new google.maps.Marker({map:m,position:{lat:h[2],lng:h[3]},title:'롯폰기역 · 숙소',zIndex:1000,icon:{path:google.maps.SymbolPath.CIRCLE,scale:9,fillColor:'#2A2B3A',fillOpacity:1,strokeColor:'#fff',strokeWeight:2},label:{text:'숙',color:'#fff',fontSize:'11px',fontWeight:'700'}}));
+    if(mapDay)dayLegs(mapDay).forEach(l=>{const L=LINES.find(x=>x.k===l.line);let seq=null;if(L){const i=L.st.indexOf(l.from),j=L.st.indexOf(l.to);if(i>=0&&j>=0)seq=i<j?L.st.slice(i,j+1):L.st.slice(j,i+1).reverse()}if(!seq)seq=[l.from,l.to];const path=seq.filter(k=>ST[k]).map(k=>({lat:ST[k][2],lng:ST[k][3]}));if(path.length<2)return;
+      GMS.lines.push(new google.maps.Polyline({map:m,path,strokeColor:L?cssv(L.c):'#555',strokeOpacity:.9,strokeWeight:7}))});
+  }
+  gmLabels();
+  const zk=(mapZoom||'')+'|'+mapDay;
+  if(zk!==GMS.zoomKey){GMS.zoomKey=zk;const b=new google.maps.LatLngBounds();let n=0;
+    const ps=mapZoom?vis.filter(p=>p.zone===mapZoom&&p.lat):mapDay?vis.filter(p=>p.lat):[];
+    ps.forEach(p=>{b.extend({lat:+p.lat,lng:+p.lng});n++});
+    if(mapDay)dayLegs(mapDay).forEach(l=>[l.from,l.to].forEach(k=>{if(ST[k]){b.extend({lat:ST[k][2],lng:ST[k][3]});n++}}));
+    if(n>1)m.fitBounds(b,40);else if(mapZoom&&ZO[mapZoom]){m.setCenter({lat:ZO[mapZoom].lat,lng:ZO[mapZoom].lng});m.setZoom(15)}else{m.setCenter({lat:35.672,lng:139.745});m.setZoom(12)}}
+}
+const MVB={};
+function attachZoom(mw,key){
+  const svg=mw.querySelector('svg');if(!svg)return;const b=svg.viewBox.baseVal;const B0=[b.x,b.y,b.width,b.height];
+  let v=MVB[key]?MVB[key].slice():B0.slice();
+  const apply=()=>{svg.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));MVB[key]=v.slice();mw.classList.toggle('zoomed',v[2]<B0[2]-.5)};
+  const clamp=()=>{v[2]=Math.min(B0[2],Math.max(B0[2]/8,v[2]));v[3]=v[2]*B0[3]/B0[2];v[0]=Math.min(B0[0]+B0[2]-v[2],Math.max(B0[0],v[0]));v[1]=Math.min(B0[1]+B0[3]-v[3],Math.max(B0[1],v[1]))};
+  const zoomAt=(f,cx,cy)=>{const k=1/f;v=[cx-(cx-v[0])*k,cy-(cy-v[1])*k,v[2]*k,v[3]*k];clamp();apply()};
+  const toSvg=(x,y)=>{const r=svg.getBoundingClientRect();return [v[0]+(x-r.left)/r.width*v[2],v[1]+(y-r.top)/r.height*v[3]]};
+  const center=()=>{const r=mw.getBoundingClientRect(),s=svg.getBoundingClientRect();return toSvg(Math.max(s.left,r.left)+Math.min(s.width,r.width)/2,s.top+s.height/2)};
+  mw._z={zin:()=>{const c=center();zoomAt(1.6,c[0],c[1])},zout:()=>{const c=center();zoomAt(1/1.6,c[0],c[1])},reset:()=>{v=B0.slice();apply()}};
+  const pts=new Map();let last=null,moved=0;
+  svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;last=null});
+  svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){const [a,c]=[...pts.values()];const d=Math.hypot(a[0]-c[0],a[1]-c[1]);const m=toSvg((a[0]+c[0])/2,(a[1]+c[1])/2);if(last)zoomAt(d/last,m[0],m[1]);last=d;moved+=10;e.preventDefault()}
+    else if(pts.size===1&&mw.classList.contains('zoomed')){const r=svg.getBoundingClientRect();const dx=(e.clientX-prev[0])/r.width*v[2],dy=(e.clientY-prev[1])/r.height*v[3];moved+=Math.abs(e.clientX-prev[0])+Math.abs(e.clientY-prev[1]);v[0]-=dx;v[1]-=dy;clamp();apply()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)last=null};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);svg.addEventListener('pointerleave',up);
+  svg.addEventListener('click',e=>{if(moved>8){e.stopPropagation();e.preventDefault();moved=0}},true);
+  svg.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const m=toSvg(e.clientX,e.clientY);zoomAt(Math.exp(-e.deltaY/200),m[0],m[1])},{passive:false});
+  apply();
+}
+function mapPopHtml(sp){const x=PINFO[sp.id];const food=sp.theme==='food'||sp.theme==='cafe';
+  return `${phSlot(sp)}<div class="top">${catIcon(catOf(sp),30,sp.status==='pick')}<div class="t"><button class="pop-name" data-goto="${sp.id}">${esc(sp.name)} ›</button><div class="small muted">${esc(zoneName(sp.zone||'unknown'))}${sp.sub?' · '+esc(sp.sub):''}${x&&x.p?' · '+esc((food?'1인 ':'')+x.p):''}</div>${x&&x.m?`<div class="small" style="margin-top:2px">${food?'추천':'살 것'}: ${esc(x.m)}</div>`:''}</div><button class="pop-x" data-pop-close aria-label="닫기">×</button></div>
+  <div class="row">${statusPill(sp)}<button class="btn sm primary" data-goto="${sp.id}">장소 카드 보기</button><a class="btn sm" href="${esc(mapUrl(sp))}" target="_blank" rel="noopener">구글맵</a></div>`}
 function renderMap(){
   const all=places.filter(p=>p.status!=='drop'&&(mapDay?(p.status==='pick'&&p.day===mapDay):(!pickOnly||p.status==='pick')));
   const D=Math.max(1,trip.days||1);
@@ -1020,7 +1237,7 @@ function renderMap(){
     zones+=`<circle class="zone-c${mapZone===z.k||(mapDay&&dayZones(mapDay).includes(z.k))?' on':''}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" data-zoom="${z.k}" role="button" tabindex="0" aria-label="${esc(z.name)} ${ps.length}곳 · 눌러서 확대"/>`;
     const lp=z.lp||'b';
     const [lx,ly,an]=lp==='r'?[cx+r+6,cy-2,'start']:lp==='l'?[cx-r-6,cy-2,'end']:lp==='t'?[cx,cy-r-20,'middle']:[cx,cy+r+16,'middle'];
-    labels+=`<text class="zone-l" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${an}">${esc(z.name)}</text><text class="zone-n" x="${lx.toFixed(1)}" y="${(ly+13).toFixed(1)}" text-anchor="${an}">${ps.length}곳</text>`;
+    labels+=`<g class="zjump" data-zoom="${z.k}" role="button" tabindex="0" aria-label="${esc(z.name)} 확대"><text class="zone-l" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${an}">${esc(z.name)}</text><text class="zone-n" x="${lx.toFixed(1)}" y="${(ly+13).toFixed(1)}" text-anchor="${an}">${ps.length}곳 · 확대 ›</text></g>`;
     ps.forEach((p,i)=>{
       const a=i*2.39996,rr=10.5*Math.sqrt(i);const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);
       pins+=`<g class="pin${mapPick===p.id?' sel':''}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" data-pin="${p.id}" role="button" tabindex="0" aria-label="${esc(p.name)}"><title>${esc(p.name)}</title>${pinSvg(catOf(p),p.status==='pick')}${mapDay&&p.order?`<circle cx="8" cy="-8" r="6.5" fill="var(--ink)"/><text class="ord" x="8" y="-4.5" text-anchor="middle">${p.order}</text>`:''}</g>`;
@@ -1034,15 +1251,20 @@ function renderMap(){
     $('#mapHint').textContent=`${ZO[mapZoom].name} 확대 지도예요. 핀 ${r.exact}곳은 실제 위치에 있어요${r.approx?`, 점선 핀 ${r.approx}곳은 위치를 몰라서 구역 가운데에 모아 두었어요`:''}. 옆 구역 이름을 누르면 그쪽으로 넘어가요.`;
     const zb=$('#mapZoomBar .on');if(zb&&zb.scrollIntoView)zb.scrollIntoView({block:'nearest',inline:'center'});
   } else {
-  if(mw.classList.contains('zoom'))mw.dataset.k='';mw.classList.remove('zoom');$('#mapHint').textContent='개략 지도예요. 장소는 지역 안에 모아서 표시돼요. 지역 원이나 위의 구역 이름을 누르면 확대돼요.';
+  if(mw.classList.contains('zoom'))mw.dataset.k='';mw.classList.remove('zoom');$('#mapHint').textContent='지역 이름이나 원을 누르면 그 구역이 확대돼요. 핀을 누르면 장소 정보가 나와요.';
   mw.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="도쿄 개략 지도">
     ${mapBg()}${landmarksSvg()}
     ${zones}${metroSvg(mapDay)}${labels}${pins}
   </svg>`;
   }
+  attachZoom(mw,(mapZoom||'all')+'-'+mapDay);
+  {const box=$('#mapBox');const on=!!GM;box.classList.toggle('gm',on);$('#gmap').hidden=!on;if(on){gmRender(vis);$('#mapHint').textContent='확대하면 장소 이름이 나타나요. 흐린 핀은 위치가 대략인 곳이에요.'}}
   if(!mapZoom&&mw.scrollWidth>mw.clientWidth){const xs=mapDay?[...dayLegs(mapDay).flatMap(l=>[l.from,l.to]).filter(k=>ST[k]).map(k=>sxy(k)[0]),...vis.filter(p=>ZO[p.zone]).map(p=>zxy(p)[0])]:[sxy('roppongi')[0]-60,sxy('ginza')[0]];centerOn(mw,xs,'d'+mapDay)}
   // selected
+  $('#mapBrands').innerHTML=`<span class="lbl">브랜드 매장</span>`+BRANDS.map((b,i)=>`<button class="chip plain" type="button" aria-pressed="${mapBrand===i}" data-brand-pick="${i}">${esc(b.n)}</button>`).join('');
   const sp=places.find(p=>p.id===mapPick);
+  {const pop=$('#mapPop');const bb=mapBrand!=null&&BRANDS[mapBrand];if(sp){pop.innerHTML=mapPopHtml(sp);pop.hidden=false}else if(bb){pop.innerHTML=`<div class="top"><div class="t"><div class="label">브랜드 매장</div><div style="font-weight:700;font-size:16px">${esc(bb.n)}</div><div class="small" style="margin-top:2px">살 것: ${esc(bb.w)}</div><div class="small muted">${esc(bb.l)} · 관심 ${esc(bb.who)}</div></div><button class="pop-x" data-pop-close aria-label="닫기">×</button></div><div class="row"><a class="btn sm primary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bb.q)}" target="_blank" rel="noopener">도쿄 매장 지도 보기</a></div>`;pop.hidden=false}else pop.hidden=true}
+  if(!sp&&mapBrand!=null&&BRANDS[mapBrand]){const b=BRANDS[mapBrand];$('#mapSel').innerHTML=`<div class="label">브랜드 매장</div><div class="row" style="margin:6px 0"><h3>${esc(b.n)}</h3></div><dl class="pinfo"><dt>살 것</dt><dd>${esc(b.w)}</dd><dt>추천 매장</dt><dd>${esc(b.l)}</dd>${b.x?`<dt>면세</dt><dd>${esc(b.x)}</dd>`:''}<dt>관심</dt><dd>${esc(b.who)}</dd></dl><div class="row" style="margin-top:10px"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.q)}" target="_blank" rel="noopener">도쿄 매장 지도 보기</a></div>`}else
   $('#mapSel').innerHTML=sp?`<div class="label">선택한 장소</div>
     <div class="row" style="margin:6px 0">${sta(sp)}<h3>${esc(sp.name)}</h3>${statusPill(sp)}</div>
     <div class="small muted">${esc(zoneName(sp.zone))}${sp.sub?' · '+esc(sp.sub):''}${sp.area?' · '+esc(sp.area):''}</div>
@@ -1086,7 +1308,7 @@ function renderTrash(){
 function renderPlaces(){
   const tf=$('#themeFilter');
   tf.innerHTML=`<button class="chip plain" aria-pressed="${themeF==='all'}" data-theme-f="all">전체 ${places.length}</button>`+
-    THEMES.map(t=>{const n=places.filter(p=>p.theme===t.k).length;return `<button class="chip" aria-pressed="${themeF===t.k}" data-theme-f="${t.k}"><span class="sta" style="--c:${t.c}">${t.code}</span>${t.name} <span class="mono small muted">${n}</span></button>`}).join('');
+    THEMES.map(t=>{const n=places.filter(p=>p.theme===t.k).length;return `<button class="chip" aria-pressed="${themeF===t.k}" data-theme-f="${t.k}">${t.name} <span class="mono small muted">${n}</span></button>`}).join('');
   const zf=$('#zoneFilter');
   const zcount=k=>places.filter(p=>(p.zone||'unknown')===k).length;
   zf.innerHTML=`<option value="all">전체 지역</option>`+ZONES.map(z=>`<option value="${z.k}"${zoneF===z.k?' selected':''}>${z.name} (${zcount(z.k)})</option>`).join('')+Object.entries(OFFZ).map(([k,n])=>`<option value="${k}"${zoneF===k?' selected':''}>${n} (${zcount(k)})</option>`).join('');
@@ -1096,7 +1318,8 @@ function renderPlaces(){
   document.querySelectorAll('[data-pview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pview===placesView));
   renderKLast();
   const listOf=ps=>placesView==='compact'?`<div class="plist2">${ps.map(pcRow).join('')}</div>`:`<div class="grid">${ps.map(p=>placeCard(p)).join('')}</div>`;
-  const base=p=>(zoneF==='all'||(p.zone||'unknown')===zoneF)&&(!recOnly||!me||(p.rec||[]).some(r=>r.m===me)||(p.votes&&p.votes[me]))&&!(hidePicked&&p.status==='pick'&&p.day);
+  const myName=me?(trip.members.find(m=>m.id===me)||{}).name:'';
+  const base=p=>(zoneF==='all'||(p.zone||'unknown')===zoneF)&&(!mineOnly||!me||(p.votes&&p.votes[me])||p.addedBy===me||(!p.addedBy&&myName&&(p.interest||'').includes(myName)))&&(!recOnly||!me||(p.rec||[]).some(r=>r.m===me)||(p.votes&&p.votes[me]))&&!(hidePicked&&p.status==='pick'&&p.day);
   if(subs){const pool=places.filter(p=>p.theme===themeF&&base(p));const used=subs.filter(k=>pool.some(p=>subKey(p)===k));if(subF!=='all'&&!used.includes(subF))subF='all';
     sf.hidden=false;sf.innerHTML=`<button class="chip plain" aria-pressed="${subF==='all'}" data-sub-f="all">${themeF==='shop'?'모든 카테고리':'모든 메뉴'}</button>`+used.map(k=>`<button class="chip plain" aria-pressed="${subF===k}" data-sub-f="${esc(k)}">${esc(k)} <span class="mono small muted">${pool.filter(p=>subKey(p)===k).length}</span></button>`).join('')}
   else{sf.hidden=true;subF='all'}
@@ -1107,22 +1330,152 @@ function renderPlaces(){
   list.innerHTML=ths.map(t=>{
     const ps=places.filter(p=>p.theme===t.k&&base(p)&&(subF==='all'||subKey(p)===subF)&&!(foldOuter&&p.zone==='outer')).sort(sorter);
     if(!ps.length) return themeF==='all'?'':`<div class="empty">${t.name} 노선에 해당하는 곳이 없어요.</div>`;
-    const head=`<div class="group-head" style="--c:${t.c}"><span class="sta" style="--c:${t.c}">${t.code}</span><h2>${t.name}</h2><span class="bar"></span><span class="mono small muted">${ps.length}곳</span></div>`;
+    const head=`<div class="group-head" style="--c:${t.c}"><h2>${t.name}</h2><span class="bar"></span><span class="mono small muted">${ps.length}곳</span></div>`;
     if(themeF!=='all'&&subs){const order=subs.filter(k=>ps.some(p=>subKey(p)===k));
       return `<div class="group">${head}${order.map(k=>{const g=ps.filter(p=>subKey(p)===k);return `<div class="subhead"><h3>${esc(k)}</h3><span class="mono small muted">${g.length}</span></div>${listOf(g)}`}).join('')}</div>`}
     return `<div class="group">${head}${listOf(ps)}</div>`;
-  }).join('')+(outerPs.length?`<details class="fold panel sec" data-keep="placesOuter"${openFold.placesOuter?' open':''}><summary>근교·시외 <span class="mono muted small">${outerPs.length}곳 · 일정에 없어서 접어 두었어요</span></summary>${openFold.placesOuter?listOf(outerPs):''}</details>`:'')||`<div class="empty">조건에 맞는 장소가 없어요.${recOnly?' ‘나에게 추천된 곳만’을 끄면 전체가 보여요.':''}</div>`;
+  }).join('')+(outerPs.length?`<details class="fold panel sec" data-keep="placesOuter"${openFold.placesOuter?' open':''}><summary>근교·시외 <span class="mono muted small">${outerPs.length}곳 · 일정에 없어서 접어 두었어요</span></summary>${openFold.placesOuter?listOf(outerPs):''}</details>`:'')||`<div class="empty">조건에 맞는 장소가 없어요.${recOnly||mineOnly||hidePicked?' 위의 체크를 끄면 전체가 보여요.':''}</div>`;
 }
+ 
+const PINFO={
+'f-sushizanmai':{m:'참치 모둠 특선',p:'¥2,000~6,000',r:'불필요',y:'확실 (연중무휴 24시간)',t:'연말 보험용 스시집'},
+'f-midori':{m:'특선 미도리 주니기리',p:'¥2,000~6,000',r:'당일 대기(EPARK)',y:'영업 (대기 극심)',t:'마크시티점 태블릿 대기 1~2시간'},
+'f-sushiiwa':{m:'셰프 오마카세 코스',p:'¥15,000 이상',r:'필수 (2달 전)',y:'확인 필요 (12/28~29 휴무 가능)',t:'미슐랭 1스타 출신 하이엔드'},
+'f-fuunji':{m:'특제 츠케멘',p:'~¥2,000',r:'불필요 (현장 대기)',y:'영업 (12/27 일 휴무)',t:'닭+멸치 어패류 육수'},
+'f-rokurinsha':{m:'특제 츠케멘',p:'~¥2,000',r:'불필요',y:'확실 (전일 무휴)',t:'도쿄역 지하 라멘스트리트, 출국일 식사로 편리'},
+'f-afuri':{m:'유자 시오라멘',p:'~¥2,000',r:'불필요',y:'영업 (12/25~29)',t:'지점이 많아 동선 맞추기 쉬움'},
+'f-musashi':{m:'무사시 라멘',p:'~¥2,000',r:'불필요',y:'영업 (12/25~29)',t:'두툼한 차슈, 신주쿠 총본점 카운터석'},
+'f-tsunahachi':{m:'츠나하치 텐푸라 정식',p:'¥2,000~6,000',r:'권장',y:'영업 (12/25~29)',t:'1924년 창업, 카운터석 추천'},
+'f-tenkuni':{m:'에도마에 상텐동',p:'¥2,000~6,000',r:'불필요',y:'영업 (12/25~29)'},
+'f-nodaiwa':{m:'천연 장어 우나쥬',p:'¥6,000~15,000',r:'권장 (타베로그/전화)',y:'확인 필요 (12/27 휴무, 12/29 단축)',t:'200년 넘은 미슐랭 1스타'},
+'f-obana':{m:'특상 우나쥬',p:'¥6,000~15,000',r:'불가 (오픈런)',y:'확인 필요 (12/28 휴무)'},
+'f-rengatei':{m:'원조 포크카츠·오므라이스',p:'¥2,000~6,000',r:'불필요',y:'확인 필요 (12/27 휴무)',t:'1895년 창업 양식 발상지'},
+'f-taimeiken':{m:'탄포포 오므라이스',p:'¥2,000~6,000',r:'불필요 (1층)',y:'영업 (12/25~28)'},
+'f-tsubame':{m:'알루미늄 호일 함박스테이크',p:'¥2,000~6,000',r:'불필요',y:'확실 (백화점·역사 지점)'},
+'f-monja':{m:'명란 떡 치즈 몬자',p:'¥2,000~6,000',r:'가게별',y:'영업 (연말 대목)',t:'철판에 둘러앉기 좋음'},
+'f-moheji':{m:'명란 모찌 몬자, 먹물 리조또',p:'¥2,000~6,000',r:'권장',y:'영업 (12/25~29)',t:'몬자 1위 모헤지의 분점, 환기 쾌적'},
+'f-imahan':{m:'특선 와규 스키야키 정식',p:'¥6,000~15,000',r:'필수',y:'영업 (12/29 디너 조기마감 가능)',t:'개별 룸·단체석'},
+'f-omoide':{m:'닭꼬치 모둠',p:'~¥2,000',r:'불필요',y:'가게별 (12/29 일부 휴무)',t:'4명이면 나눠 앉을 수 있음'},
+'f-izakayachain':{m:'제철 모둠 사시미, 해산물',p:'¥2,000~6,000',r:'권장 (구글/핫페퍼)',y:'확실'},
+'f-matsuya':{m:'고마소바, 덴모리',p:'~¥2,000',r:'불가 (현장 대기)',y:'12/27 휴무, 12/28~29 대혼잡',t:'1884년 창업, 해넘이 소바 명소'},
+'f-nankai':{m:'카츠카레 (검은 카레)',p:'~¥2,000',r:'불필요',y:'확인 필요 (12/27 휴무)'},
+'f-saboru':{m:'나폴리탄, 7색 크림소다',p:'~¥2,000',r:'불필요',y:'확인 필요 (12/27 휴무)'},
+'f-kayaba':{m:'계란 샌드위치, 킷사 푸딩',p:'~¥2,000',r:'불필요',y:'영업 (12/25~28)',t:'다이쇼 시대 목조 가옥'},
+'f-bluebottle':{m:'싱글오리진 드립, 뉴올리언스',p:'~¥2,000',r:'불필요',y:'확실 (무휴)',t:'일본 1호 플래그십'},
+'f-higuma':{m:'홋카이도 밀 수제 도넛',p:'~¥2,000',r:'불필요',y:'확인 필요 (수 휴무, 조기 소진)'},
+'f-flippers':{m:'기적의 수플레 팬케이크',p:'~¥2,000',r:'불필요',y:'영업 (12/25~29)'},
+'f-depachika':{m:'프리미엄 도시락·델리',p:'¥2,000~6,000',r:'불필요',y:'확실'},
+'f-ameyoko':{m:'해산물 구이, 멘치카츠, 과일꼬치',p:'~¥2,000',y:'12/28~30 최대 대목'},
+'f-tsukiji':{m:'카이센동, 100엔 계란말이',p:'~¥6,000',y:'12/28~29 초혼잡',t:'아침 8~9시 방문 권장'},
+'f-yatchan':{m:'두툼한 우설 소금구이, 갈비',p:'¥2,000~6,000',r:'권장',y:'영업 (12/25~29)'},
+'f-nikumaki':{m:'팽이버섯 삼겹말이, 치즈리조또',p:'¥2,000~6,000',r:'필수 (구글 예약)',y:'영업 (심야 운영)',t:'육류 창작 이자카야'},
+'f-rawsugar':{m:'스페셜티 핸드드립, 까눌레',p:'~¥2,000',r:'불필요',y:'영업',l:'세타가야 교도역 도보 3분'},
+'f-nadoya':{m:'정원 핸드드립 커피',p:'~¥2,000',r:'불필요',y:'확인 필요 (비정기, 주말 위주)',l:'요요기우에하라(니시하라)'},
+'f-leaves':{m:'싱글오리진 필터커피',p:'~¥2,000',r:'불필요',y:'확인 필요 (주말 위주)',l:'혼조아즈마바시'},
+'f-miamia':{m:'플랫화이트, 바나나 브레드',p:'~¥2,000',r:'불필요',y:'12/29 화 정기휴무',l:'히가시나가사키역'},
+'f-covert':{m:'수제 로스팅 드립커피',p:'~¥2,000',r:'불필요',y:'영업',l:'신오쿠보/오쿠보역',t:'아시아 100대 카페 16위'},
+'f-fuglen':{m:'노르웨이 와플, 칵테일 페어링',p:'~¥2,000',r:'필수 (테이블체크)',y:'예약제, 사전 확인'},
+'f-lawsongodiva':{m:'고디바 쿠키슈·초코크레페',p:'~¥2,000',y:'편의점 24시간'},
+'n-mameya':{m:'커피 코스, 콜드브루 칵테일',p:'¥2,000~6,000',r:'권장 (테이블체크)',y:'확인 필요'},
+'n-kielo':{m:'치즈케이크, 라이트 로스팅 드립',p:'~¥2,000',r:'불필요',y:'영업 (12/29 단축)'},
+'n-ignis':{m:'게이샤 핸드드립',p:'~¥2,000',r:'불필요',y:'확인 필요'},
+'n-county':{m:'에티오피아 핸드드립',p:'~¥2,000',r:'불필요',y:'확인 필요 (12/29 휴무 가능)'},
+'n-singleo':{m:'탭 플랫화이트, 바나나 브레드',p:'~¥2,000',r:'불필요',y:'영업 (12/25~28)'},
+'n-yashima':{m:'특제 시오/쇼유 라멘',p:'~¥2,000',r:'불가 (오전 현장 기장)',y:'확인 필요',t:'타베로그 4.04'},
+'n-muginae':{m:'특상 쇼유라멘',p:'~¥2,000',r:'권장',y:'확인 필요 (목 휴무)',t:'빕구르망, 타베로그 3.96'},
+'n-gokan':{m:'특제 쇼유라멘',p:'~¥2,000',r:'필수 (테이블체크)',y:'확인 필요',t:'타베로그 3.99'},
+'n-hachigo':{m:'특제 주카소바',p:'~¥2,000',r:'권장 (정리권)',y:'확인 필요 (12/28~29 휴무 가능)',t:'타베로그 3.93'},
+'n-tomochin':{m:'츄카소바 (밥 무료)',p:'~¥2,000',r:'불필요',y:'영업 (12/25~28)'},
+'n-takahashi':{m:'구운 날치 시오라멘, 오차즈케',p:'~¥2,000',r:'불필요',y:'확실 (무휴)',l:'신주쿠 본점(세이부신주쿠역)'},
+'n-nimanbiki':{m:'생시라스 덮밥, 짚불 가츠오 타다키',p:'¥2,000~6,000',r:'권장',y:'영업 (12/25~28)',l:'롯폰기역 도보 3분'},
+'n-bakumatsu':{m:'바쿠마츠 비프카레',p:'~¥2,000',r:'불필요',y:'확인 필요',l:'아사쿠사바시/아키하바라'},
+'n-gyozaoki':{m:'수제 날개교자, 오키나와 소바',p:'¥2,000~6,000',r:'권장',y:'영업 (12/25~29)',l:'긴자/유라쿠초 (유안)'},
+'n-brewman':{m:'핸드드립, 에스프레소 토닉',p:'~¥2,000',r:'불필요',y:'영업 (12/29 단축)'},
+'n-kurofune':{m:'하야시라이스, 비프스튜',p:'¥2,000~6,000',r:'권장',y:'확실'},
+'n-chikamitsu':{m:'특선 와규 코스, 히레샌드',p:'¥15,000 이상',r:'필수',y:'확인 필요',t:'전석 개별실 야키니쿠'},
+'n-tokichi':{m:'마루토 말차 파르페, 생차 젤리',p:'~¥2,000',r:'불필요 (현장 대기)',y:'확실'},
+'n-fujie':{m:'김 오차즈케, 말차 테이스팅',p:'¥2,000~6,000',r:'권장',y:'확실'},
+'n-satella':{m:'클래식 커스터드 푸딩',p:'~¥2,000',r:'불가 (현장 대기)',y:'확인 필요'},
+'n-kosho':{m:'농후 츠케멘, 통차슈',p:'~¥2,000',r:'불필요',y:'확실 (연중무휴)'},
+'n-yasubee':{m:'매운 츠케멘',p:'~¥2,000',r:'불필요',y:'영업 (심야)',t:'면 무료 증량'},
+'n-okobore':{m:'모던 몬자야키, 해물 버터구이',p:'¥2,000~6,000',r:'권장',y:'영업 (12/25~29)'},
+'n-chazenka':{m:'쓰촨풍 중화 티페어링 코스',p:'¥15,000 이상',r:'필수',y:'확인 필요',t:'미쉐린 3스타'},
+'n-harbs':{m:'생과일 밀크레이프',p:'1조각 ¥1,000~1,500',t:'음료 주문 필수'},
+'n-blacklabel':{m:'따르는 법이 다른 생맥주 비교',p:'~¥2,000'},
+'n-mastersdream':{m:'산토리 프리미엄 생맥주',p:'~¥2,000'},
+'p-ginzasix':{m:'츠타야 아트굿즈, 토키치 말차, 럭셔리 부티크, 잇탈리 식료품',l:'긴자역 A3 도보 2분',x:'면세 카운터 B1',t:'츠타야 6층'},
+'p-itoya':{m:'만년필·잉크, 다이어리, 마스킹테이프, 편지지',l:'긴자역 A13 도보 2분',x:'5,000엔 이상 면세',t:'12층 문구 타워, 1층 레모네이드'},
+'p-donki':{m:'의약품(오타이산·이브), 산리오, 과자·젤리, PB 상품',l:'하치코 출구 도보 5분',x:'면세 가능',t:'24시간, 세나 강추'},
+'p-miyashita':{m:'KITH, 아디다스, 스트릿 브랜드, 시부야 요코초',l:'시부야역 B1 도보 3분',t:'옥상 공원 무료'},
+'p-parco':{m:'닌텐도 도쿄, 포켓몬센터, 점프샵, 꼼데가르송',l:'시부야역 도보 5분',t:'6층 대기표 확인'},
+'p-loft':{m:'펜텔 매트 홉펜, 디자인 문구, 뷰티, 생활 잡화',l:'시부야역 도보 5분'},
+'p-omohills':{m:'럭셔리 부티크, 디자이너 뷰티·향수',l:'오모테산도역 A2 도보 2분',t:'안도 다다오 건축'},
+'p-catstreet':{m:'빔즈, 캐피탈, 스트릿 편집숍, 빈티지',l:'하라주쿠~시부야 산책로'},
+'p-daimaru':{m:'5층 핸즈(주방도구), 지하 데파치카(도쿄 바나나)',l:'야에스 북쪽 출구 직결',x:'면세 가능'},
+'p-charastreet':{m:'지브리, 포켓몬, 짱구, 치이카와 공식 굿즈',l:'도쿄역 1번가 야에스 B1'},
+'p-newoman':{m:'여성 패션, 사봉, 블루보틀, 뷰티·베이커리',l:'신주쿠역 미라이나타워 직결'},
+'p-isetan':{m:'명품관, 지하 디저트·식품관, 코스메틱',l:'신주쿠산초메역 B3~B5 직결',x:'면세 가능, 5% 게스트카드'},
+'p-foundmuji':{m:'세계 생활도구 큐레이션, 아오야마 한정 머그',l:'오모테산도역 B2 도보 2분'},
+'p-coq':{m:'니트 디자이너 양말, 자카드 레그웨어',l:'나카메구로역 도보 5분',t:'11:00~19:00'},
+'p-necnok':{m:'컬러 디자인 양말, 도쿄 한정 잡화',l:'KITTE 2층'},
+'n-sousou':{m:'텍스타일 가방, 카키 키링, 타비 슈즈, 파우치',l:'오모테산도역 A5 도보 5분'},
+'n-onginza':{m:'클라우드몬스터 보이드(와이드), 클라우드 5',b:'On',l:'캣스트리트 플래그십 / 긴자'},
+'p-kinto':{m:'데이오프 텀블러, 카스트 유리컵, 드립 세트',l:'나카메구로역 도보 5분'},
+'p-azabudai':{m:'신선식품, 와인·치즈, 셰프 델리, 디저트',l:'카미야초역 직결 B1~B2'},
+'p-hanko':{m:'스탬프 커스텀, 한지 엽서, 맞춤 인장',l:'긴자 이토야 별관'},
+'p-mikan':{m:'IFUJI 쉐이커 박스, OZEKI 아카리 조명, 르메르 크루아상백',l:'오모테산도·아카사카·에비스'},
+'p-babystore':{m:'유모차, 카시트, 젖병, 기저귀, 유아복',b:'피죤, 콤비, 아프리카',p:'휴대용 유모차 ¥30,000~'},
+'n-kappabashi':{m:'그릇, 조리도구, 칼, 식품 모형',t:'일요일 쉬는 가게가 많음'},
+'n-okadaya':{m:'원단, 수예·액세서리 부자재'},
+'n-petpara':{m:'강아지 옷, 하네스, 간식'},
+'n-retaw':{m:'향수, 룸·패브릭 스프레이, 핸드크림'},
+'n-sanomiso':{m:'된장(수십 종), 조미료',t:'시식 후 소량 구매 가능'},
+'n-kitte':{m:'일본 지역 디자인 잡화, 기념품'},
+'s-akiba':{m:'전자제품, 애니·게임 굿즈, 피규어'},
+'s-nakano':{m:'중고 피규어, 만화, 빈티지 굿즈'}
+};
+ 
+const BRANDS=[
+ {n:'유니클로·GU',q:'ユニクロ 銀座',w:'UT 커스텀 티, 캐시미어 니트, 경량 패딩',who:'세나',l:'긴자 12층 플래그십',x:'면세 수수료 약 1%'},
+ {n:'무인양품',q:'無印良品 銀座',w:'마스킹테이프, 여행 파우치·캐리어, 아로마 오일',who:'세나·수정',l:'긴자 플래그십 (1층 베이커리)'},
+ {n:'셀린느',q:'CELINE 表参道',w:'트리옹프 캔버스 백, 알파벳 목걸이, 지갑',who:'수정·세나·은혜',l:'오모테산도 / 긴자'},
+ {n:'에르메스',q:'メゾンエルメス 銀座',w:'칼비 듀오, 바스티아, 실크 스카프',who:'세나',l:'긴자 5초메'},
+ {n:'On 러닝',q:'On Tokyo',w:'클라우드몬스터 보이드, 클라우드 5',who:'은혜·수현·세나',l:'캣스트리트 / 긴자'},
+ {n:'오니츠카 타이거',q:'オニツカタイガー 東京',w:'멕시코 66 (키즈 커플화), NIPPON MADE',who:'은혜·수현',l:'시부야 / 긴자'},
+ {n:'룰루레몬',q:'lululemon 東京',w:'Pace Breaker 쇼츠, 얼라인 레깅스',who:'세나·수현',l:'긴자식스 5층 / 롯폰기힐즈'},
+ {n:'금자안경',q:'金子眼鏡 銀座',w:'수제 안경테, 변색·볼터치 틴트 렌즈',who:'은혜·세나·수정',l:'긴자 6초메 / 오모테산도 힐즈'},
+ {n:'이이호시 유미코',q:'yumiko iihoshi porcelain 東京',w:'unjour 플레이트·머그, 도쿄 한정 컬러',who:'은혜·수현',l:'진구마에 5초메'},
+ {n:'킨토',q:'KINTO 東京',w:'데이오프 텀블러, 카스트 유리컵',who:'은혜·세나',l:'나카메구로'},
+ {n:'소우소우',q:'SOU・SOU 青山',w:'텍스타일 가방, 키링, 타비 슈즈',who:'세나·수현',l:'아오야마'},
+ {n:'아코메야',q:'AKOMEYA TOKYO 銀座',w:'산지별 쌀, 맛간장·다시팩, 도자기 뚝배기',who:'수현',l:'긴자 2초메 본점'},
+ {n:'노스페이스 키즈·몽벨',q:'ザ・ノース・フェイス キッズ 原宿',w:'키즈 경량 패딩, 윈터 부츠, 플리스',who:'은혜',l:'진구마에 6초메'},
+ {n:'유아용품',q:'ベビー用品 銀座三越',w:'휴대용 유모차(요요), 미키하우스',who:'은혜',l:'긴자 미츠코시 10층 / 오다이바'},
+ {n:'일본 마트',q:'成城石井 六本木',w:'말차 파우더, 유제품·버터, 골든커리, 간식',who:'수현·은혜',l:'숙소 근처 라이프·세이조이시이'}
+];
+function pinfoBlock(p){const x=PINFO[p.id];if(!x)return '';const food=p.theme==='food'||p.theme==='cafe';
+  const rows=food?[['추천',x.m],['가격대',x.p&&('1인 '+x.p)],['예약',x.r],['연말',x.y],['위치',x.l]]:[['살 것',x.m],['브랜드',x.b],['가격대',x.p],['위치',x.l],['면세',x.x]];
+  return `<dl class="pinfo">${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}${x.t?`<dd class="tip">${esc(x.t)}</dd>`:''}</dl>`}
+try{if(localStorage.getItem('tyo.font')==='gothic')document.documentElement.dataset.font='gothic'}catch(e){}
+const PH=(()=>{try{return JSON.parse(localStorage.getItem('tyo.ph')||'{}')}catch(e){return {}}})();
+const phQ=t=>{const m=/\(([^)]*[\u3040-\u30ff\u4e00-\u9fff][^)]*)\)/.exec(t.name);return (t.jp||(m?m[1]:t.name))+' 東京'};
+const phSlot=p=>canServer()?`<div class="ph" data-ph="${p.id}" data-q="${esc(phQ(p))}" data-lat="${p.lat||''}" data-lng="${p.lng||''}" hidden><img alt="" loading="lazy"><span class="cap"></span></div>`:'';
+function phSet(el,o){if(!o||!o.u){el.hidden=true;return}const im=el.querySelector('img');im.onerror=()=>{el.hidden=true;delete PH[el.dataset.ph]};im.src=o.u;el.querySelector('.cap').textContent='사진: '+(o.a?o.a+' · ':'')+'Google';el.hidden=false}
+let phBusy=0;const phWait=[];
+function phFetch(el){const id=el.dataset.ph;phBusy++;callServer('placePhoto',id,el.dataset.q,el.dataset.lat,el.dataset.lng).then(o=>{phBusy--;if(o&&!o.err){PH[id]={u:o.u,a:o.a};try{localStorage.setItem('tyo.ph',JSON.stringify(PH))}catch(e){}}document.querySelectorAll(`[data-ph="${id}"]`).forEach(x=>phSet(x,PH[id]));phNext()},()=>{phBusy--;phNext()})}
+function phNext(){while(phBusy<3&&phWait.length){const el=phWait.shift();if(el.isConnected&&!(el.dataset.ph in PH))phFetch(el)}}
+const phT=new WeakMap();const phIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){phIO.unobserve(e.target);const el=phT.get(e.target);if(el){phWait.push(el);phNext()}}}),{rootMargin:'300px'}):null;
+function observePhotos(){if(!canServer())return;document.querySelectorAll('[data-ph]:not([data-phd])').forEach(el=>{el.dataset.phd='1';const id=el.dataset.ph;if(id in PH)phSet(el,PH[id]);else if(phIO){const t=el.closest('article,.mappop')||el.parentElement;phT.set(t,el);phIO.observe(t)}})}
 function pcRow(p){const k='pc_'+p.id;const open=!!openFold[k];
   return `<details class="pc${p.status==='drop'?' drop':''}" id="card-${p.id}" data-keep="${k}"${open?' open':''}><summary>${catIcon(catOf(p),22,p.status==='pick')}<span class="nm">${esc(p.name)} <span class="zn">${esc(zoneName(p.zone||'unknown'))}${subKey(p)?' · '+esc(subKey(p)):''}</span></span>${p.added?`<span class="pill new" title="${esc(p.added)}">새로</span>`:''}${p.status==='drop'?'<span class="pill drop">보류</span>':''}${prefBadge(p)}${dayBtn(p)}</summary>${open?placeCard(p,false):''}</details>`}
-function placeCard(p,withId=true){
-  return `<article class="card${p.status==='drop'?' drop':''}"${withId?` id="card-${p.id}"`:''}>
+function placeCard(p0,withId=true){const x=PINFO[p0.id];const p=x?{...p0,price:x.p?'':p0.price,yearEnd:x.y?'':p0.yearEnd,reserve:x.r?'':p0.reserve}:p0;
+  return `<article class="card${p.status==='drop'?' drop':''}"${withId?` id="card-${p.id}"`:''}>${phSlot(p)}
     <div class="card-top">${sta(p,true)}<div class="t"><h3>${esc(p.name)}</h3>
       <div class="row small muted"><span class="zone-pill">${esc(zoneName(p.zone||'unknown'))}</span>${[p.sub,p.area,p.brand].filter(Boolean).map(esc).join(' · ')}</div></div>
       <div class="row">${p.added?`<span class="pill new" title="${esc(p.added)}">새로 추가</span>`:''}${prefLabel(p)}${statusPill(p)}</div></div>
     ${p.rating?`<div class="row">${rateBadge(p)}</div>`:''}
     ${(p.reserve||p.check||p.warn)?`<div class="row">${extraPills(p)}</div>`:''}
     ${(p.price||p.time||p.period||p.yearEnd)?`<div class="info">${p.price?`<span>가격대 ${esc(p.price)}</span>`:''}${p.time?`<span>소요 ${esc(p.time)}</span>`:''}${p.period?`<span>기간 ${esc(p.period)}</span>`:''}${p.yearEnd?`<span>연말 영업 ${esc(p.yearEnd)}</span>`:''}</div>`:''}
+    ${pinfoBlock(p)}
     ${p.note?`<div class="note">${linkify(p.note)}</div>`:''}
     ${p.warn&&Object.keys(p.warn).length?`<div class="small" style="color:var(--bad)">휴관 주의 · ${warnText(p)}</div>`:''}
     ${p.interest?`<div class="who">공유·관심: ${esc(p.interest)}</div>`:''}
@@ -1330,7 +1683,7 @@ function renderShop(){
     const where=places.find(p=>p.id===i.where);
     const p=Number(i.price)||0;
     return `<article class="card${i.bought?' drop':''}">
-      <div class="spread"><div style="min-width:0"><div class="small muted">${esc(i.brand||'브랜드 미정')}</div><h3>${esc(i.name)}</h3></div><div class="row">${i.added?'<span class="pill new">새로 추가</span>':''}${i.bought?'<span class="pill pick">구매 완료</span>':''}</div></div>
+      <div class="spread"><div style="min-width:0"><div class="small muted">${esc(i.brand||'브랜드 미정')}</div><h3>${esc(i.name)}</h3>${(i.jp||JPN[i.name])?`<div class="jpn" lang="ja">${esc(i.jp||JPN[i.name])}</div>`:''}</div><div class="row">${i.added?'<span class="pill new">새로 추가</span>':''}${i.bought?'<span class="pill pick">구매 완료</span>':''}</div></div>
       <div class="spread"><div><div class="price">${p?yen(p):'<span class="muted" style="font-size:14px">가격 미확인</span>'}</div>${p?`<div class="krw">${won(p*rate)}</div>`:''}${i.priceNote?`<div class="hint">${esc(i.priceNote)}</div>`:''}</div>
         <label class="small muted">가격 수정 <input class="mini mono price-in" type="number" min="0" inputmode="numeric" value="${p||''}" data-act="price" data-id="${i.id}" aria-label="가격(엔)"></label></div>
       ${i.note?`<div class="note">${linkify(i.note)}</div>`:''}
@@ -1342,6 +1695,18 @@ function renderShop(){
         <div class="row"><label class="check"><input type="checkbox" data-act="bought" data-id="${i.id}" ${i.bought?'checked':''}>샀어요</label><button class="btn sm ghost" data-act="delItem" title="휴지통으로 보내기" data-id="${i.id}">휴지통</button></div></div>
     </article>`};
   $('#shopList').innerHTML=list.length?SCATS.filter(k=>list.some(i=>(i.scat||'기타')===k)).map(k=>{const g=list.filter(i=>(i.scat||'기타')===k);return `<div class="subhead"><h3>${esc(k)}</h3><span class="mono small muted">${g.length}</span></div><div class="grid">${g.map(itemCard).join('')}</div>`}).join(''):`<div class="empty">${items.length?'해당하는 물건이 없어요.':'살 물건을 추가하면 가격·매장 정보와 함께 여기에 모여요.'}</div>`;
+  {const cats=['간식','뷰티','의약품','아이디어용품'];const have=new Set(items.map(i=>i.name));const rows=DONKI.filter(d=>d[0]===dkCat);
+   $('#donkiBox').innerHTML=`<details class="fold pick" data-keep="donki"${openFold.donki?' open':''}><summary><h2>돈키호테 추천템</h2><span class="hint">${DONKI.length}개 · 간식·뷰티·의약품·아이디어용품</span></summary>
+    <div class="row" style="margin:10px 0">${cats.map(c=>`<button class="btn sm${dkCat===c?' on':''}" data-dk-cat="${c}">${c} <span class="mono">${DONKI.filter(d=>d[0]===c).length}</span></button>`).join('')}</div>
+    <div class="plist">${rows.map((d,i)=>{const k=DONKI.indexOf(d);const got=have.has(d[1]);return `<div class="dkrow"><div class="t"><b>${d[5]?'<span class="star" title="여러 영상 공통 추천">★</span> ':''}${esc(d[1])}</b>${d[2]?` <span class="small muted">${esc(d[2])}</span>`:''}${JPN[d[1]]?`<div class="jpn" lang="ja">${esc(JPN[d[1]])}</div>`:''}<div class="small muted">${esc(d[4])}</div></div><div class="pr mono">¥${d[3].toLocaleString()}<div class="krw">${won(d[3]*(Number(trip.rate)||0))}</div></div>${got?'<span class="pill pick">담김</span>':`<button class="btn sm" data-dk-add="${k}">+ 담기</button>`}</div>`}).join('')}</div>
+    <details class="fold" style="margin-top:12px"><summary>비추천 · 주의템 <span class="mono muted small">${DONKI_NO.length}</span></summary><ul class="small muted" style="margin:0;padding-left:18px;display:grid;gap:4px">${DONKI_NO.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+    <p class="hint" style="margin:10px 0 0">2026년 11월부터 돈키호테 면세는 계산 때 빼 주지 않고 출국 때 환급받는 방식이에요. 여권을 챙기세요.</p></details>`}
+  {const have=new Set(items.map(i=>i.name));const cats=Object.keys(CV_TIP);const rows=CONVINI.filter(d=>d[0]===cvCat);
+   $('#cvBox').innerHTML=`<details class="fold pick" data-keep="convini"${openFold.convini?' open':''}><summary><h2>편의점 추천</h2><span class="hint">${CONVINI.length}개 · 세븐 식사 + 로손 디저트 + 패미마 치킨</span></summary>
+    <div class="row" style="margin:10px 0">${cats.map(c=>`<button class="btn sm${cvCat===c?' on':''}" data-cv-cat="${c}">${c} <span class="mono">${CONVINI.filter(d=>d[0]===c).length}</span></button>`).join('')}</div>
+    <div class="hint" style="margin-bottom:4px">${esc(CV_TIP[cvCat])}</div>
+    <div class="plist">${rows.map(d=>{const k=CONVINI.indexOf(d);return `<div class="dkrow"><div class="t"><b>${d[4]?'<span class="star" title="인기">HOT</span> ':''}${esc(d[1])}</b>${JPN[d[1]]?`<div class="jpn" lang="ja">${esc(JPN[d[1]])}</div>`:''}${d[3]?`<div class="small muted">${esc(d[3])}</div>`:''}</div>${d[2]?`<div class="pr mono">약 ¥${d[2]}</div>`:''}${have.has(d[1])?'<span class="pill pick">담김</span>':`<button class="btn sm" data-cv-add="${k}">+ 담기</button>`}</div>`}).join('')}</div>
+    <p class="hint" style="margin:10px 0 0">가격은 대부분 2023년 자료라 지금과 다를 수 있어요. 시즌·매장마다 상품이 바뀌어요.</p></details>`}
   // brands
   const map=new Map();
   items.forEach(i=>{if(i.brand){const k=i.brand.trim();const e=map.get(k.toLowerCase())||{name:k,items:[],stores:[]};e.items.push(i);map.set(k.toLowerCase(),e)}});
@@ -1385,6 +1750,7 @@ $('#pZone').value='unknown';
 
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(tab==='map'&&mapZoom)renderMap()},200)});
 document.addEventListener('click',e=>{
+  const fs=e.target.closest('[data-font-set]');if(fs){const v=fs.dataset.fontSet;if(v==='gothic')document.documentElement.dataset.font='gothic';else delete document.documentElement.dataset.font;try{localStorage.setItem('tyo.font',v)}catch(err){}render();return}
   const go=e.target.closest('.guide-link,[data-guide-open]');if(go){e.preventDefault();tab='guide';ls.set('tyo.tab',tab);render();document.querySelector('nav.tabs').scrollIntoView({block:'start'});return}
   const gc=e.target.closest('[data-guide-close]');if(gc){try{localStorage.setItem('tyo.guideSeen','1')}catch(err){}$('#welcome').hidden=true;return}
   if(e.target.id==='copyGuide'){const t=$('#guideText');const done=()=>toast('복사했어요. 카톡방에 붙여넣으세요.');const fb=()=>{t.focus();t.select();toast('글을 선택해 두었어요. 길게 눌러 복사하세요.')};try{navigator.clipboard.writeText(t.value).then(done,fb)}catch(err){fb()}return}
@@ -1401,8 +1767,18 @@ document.addEventListener('click',e=>{
   const pc=e.target.closest('[data-plan-cat]');if(pc){planCat=pc.dataset.planCat;render();return}
   const wh=e.target.closest('[data-who]');if(wh){const cur=dayWho(planDay);const m=wh.dataset.who;const nx=cur.includes(m)?cur.filter(x=>x!==m):[...cur,m];w(()=>db.doc('meta/trip').update({dayWho:{[planDay]:nx}}));return}
   const dz=e.target.closest('[data-dz]');if(dz){const cur=dayZones(planDay);const z=dz.dataset.dz;const nx=cur.includes(z)?cur.filter(x=>x!==z):[...cur,z];w(()=>db.doc('meta/trip').update({dayZones:{[planDay]:nx}}));return}
+  const mzb=e.target.closest('[data-mz]');if(mzb){const z=$('#mapWrap')._z;if(z)z[mzb.dataset.mz==='in'?'zin':mzb.dataset.mz==='out'?'zout':'reset']();return}
+  if(e.target.closest('[data-pop-close]')){mapPick=null;mapBrand=null;render();return}
+  const bp=e.target.closest('[data-brand-pick]');if(bp){const i=Number(bp.dataset.brandPick);mapBrand=mapBrand===i?null:i;mapPick=null;render();const ms=$('#mapSel');return}
+  const cc=e.target.closest('[data-cv-cat]');if(cc){cvCat=cc.dataset.cvCat;render();return}
+  const ca=e.target.closest('[data-cv-add]');if(ca){if(!needMe())return;const d=CONVINI[Number(ca.dataset.cvAdd)];if(!d)return;
+    w(()=>db.collection('items').add({name:d[1],jp:JPN[d[1]]||'',brand:d[0],price:d[2]||null,priceNote:d[2]?'약, 2023 자료 기준':'',where:'',note:d[3],scat:'편의점',bought:false,want:{[me]:true},interest:memberName(me),addedBy:me,created:Date.now(),added:'편의점 추천에서 담기'}),`${d[1]} 담았어요`);return}
+  const dc=e.target.closest('[data-dk-cat]');if(dc){dkCat=dc.dataset.dkCat;render();return}
+  const da=e.target.closest('[data-dk-add]');if(da){if(!needMe())return;const d=DONKI[Number(da.dataset.dkAdd)];if(!d)return;const dk=places.find(p=>p.id==='p-donki');
+    const data={name:d[1],jp:JPN[d[1]]||'',brand:d[2]||'',price:d[3],priceNote:'돈키호테 기준 대략 (세금 포함)',where:dk?dk.id:'',note:d[4]+(d[5]?' · 여러 영상 공통 추천':''),scat:DK_SCAT[d[0]],bought:false,want:{[me]:true},interest:memberName(me),addedBy:me,created:Date.now(),added:'돈키 추천템에서 담기'};
+    w(()=>db.collection('items').add(data),`${d[1]} 쇼핑 리스트에 담았어요`);return}
   const mc=e.target.closest('[data-map-cat]');if(mc){mapCat=mc.dataset.mapCat;render();return}
-  const pn=e.target.closest('[data-pin]');if(pn){mapPick=pn.dataset.pin;const pp=places.find(x=>x.id===mapPick);if(pp&&ZO[pp.zone])mapZone=pp.zone;render();return}
+  const pn=e.target.closest('[data-pin]');if(pn){mapPick=pn.dataset.pin;mapBrand=null;const pp=places.find(x=>x.id===mapPick);if(pp&&ZO[pp.zone])mapZone=pp.zone;render();return}
   const zn=e.target.closest('[data-zone]');if(zn){mapZone=zn.dataset.zone||null;if(!mapZone)mapZoom=null;render();return}
   const f=e.target.closest('[data-theme-f]');if(f){themeF=f.dataset.themeF;subF='all';render();return}
   const sb=e.target.closest('[data-sub-f]');if(sb){subF=sb.dataset.subF;render();return}
@@ -1428,7 +1804,7 @@ document.addEventListener('click',e=>{
     if(a.dataset.m!==me){toast('다른 사람 표는 바꿀 수 없어요. 내 이름을 눌러주세요.');return}
     const col=act==='vote'?'places':'items';const doc=(act==='vote'?places:items).find(x=>x.id===id);
     const key=act==='vote'?'votes':'want';const cur=!!(doc&&doc[key]&&doc[key][me]);
-    upd(col,id,{[key]:{[me]:!cur}});return;
+    upd(col,id,{[key]:{[me]:!cur}});if(act==='vote')toast(cur?'내 관심 장소에서 뺐어요.':'내 관심 장소에 추가했어요.');return;
   }
   if(act==='status'){const s=a.dataset.s;upd('places',id,s==='pick'?{status:'pick'}:{status:s,day:0});return}
   if(act==='addDay'){const max=Math.max(0,...dayStops(planDay).map(p=>p.order||0));const pp=places.find(x=>x.id===id);w(()=>db.collection('places').doc(id).update({status:'pick',day:planDay,order:max+1}),pp?`${pp.name} → Day ${planDay}`:'');return}
@@ -1478,6 +1854,7 @@ document.addEventListener('change',e=>{
   if(e.target.dataset.kvote!=null){const c=kCands[+e.target.dataset.kvote];if(c)c.addVote=e.target.checked;kCount();return}
   if(e.target.dataset.kf){const c=kCands[+e.target.dataset.ki];if(!c)return;c[e.target.dataset.kf]=e.target.value;if(e.target.dataset.kf==='type'){c.dup=findDup(c,knownIndex());c.sel=!c.dup&&c.type!=='skip';renderKakao(true)}return}
   if(e.target.id==='kFile'){const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{kFileText=String(r.result||'');$('#kFileName').textContent=f.name+' · '+Math.round(f.size/1024)+'KB';$('#kText').value='';kakaoRun()};r.onerror=()=>toast('파일을 읽지 못했어요.');r.readAsText(f,'utf-8');e.target.value='';return}
+  if(e.target.id==='mineOnly'){mineOnly=e.target.checked;if(mineOnly&&!me){needMe();e.target.checked=mineOnly=false}render();return}
   if(e.target.id==='recOnly'){recOnly=e.target.checked;if(recOnly&&!me){needMe();e.target.checked=recOnly=false}render();return}
   const a=e.target.closest('[data-act]');if(!a)return;const id=a.dataset.id;
   if(a.dataset.act==='theme') upd('places',id,{theme:a.value});
@@ -1833,6 +2210,7 @@ render();
 (async()=>{
   const loadTimer=setTimeout(()=>banner('공유 데이터를 아직 불러오지 못했어요. 연결 상태를 확인해 주세요.'),10000);
   db=isGas?gasDb():API_URL?gasDb(apiCall):await (window.claude?.use?.('db')??null);
+  try{gmLoad()}catch(e){}
   if(!db){clearTimeout(loadTimer);
     try{const r=await fetch('snapshot.json',{cache:'no-store'});if(!r.ok)throw new Error(r.status);const sn=await r.json();
       readOnly=true;setPlaces(sn.places||[]);setItems(sn.items||[]);checks=sn.checklist||[];refs=sn.refs||[];info=sn.info||null;
@@ -1850,5 +2228,3 @@ render();
   db.doc('meta/trip').onSnapshot(s=>{tripExists=s.exists;trip={...DEFAULT_TRIP,...(s.data()||{})};if(!Array.isArray(trip.members)||!trip.members.length)trip.members=DEFAULT_TRIP.members;if(me&&!trip.members.some(m=>m.id===me))me=null;render()},fail);
 })();
 </script>
-
-</body></html>

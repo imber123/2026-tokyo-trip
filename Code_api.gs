@@ -8,7 +8,7 @@
  * 배포: 배포 → 배포 관리 → (기존 웹앱) 연필 → 버전: 새 버전 → 배포
  *       (실행: 나 / 액세스 권한: 모든 사용자) — 주소(/exec)는 바뀌지 않아요.
  */
-var API_ALLOWED = ['getAll', 'getRev', 'write', 'resolveMapLink'];
+var API_ALLOWED = ['getAll', 'getRev', 'write', 'resolveMapLink', 'placePhoto', 'getMapsKey'];
 
 function doPost(e) {
   var out;
