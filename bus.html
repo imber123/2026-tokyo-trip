@@ -278,6 +278,17 @@
     .tab-btn { font-size: 14px; padding: 11px 8px; }
     table { font-size: 13px; }
     thead th, tbody td { padding: 8px 7px; }
+    /* 휴대폰: 표를 화면 폭에 맞춤 (가로 스크롤 없이) */
+    .table-scroll { overflow-x: hidden; }
+    table { table-layout: fixed; width: 100%; white-space: normal; font-size: 12.5px; }
+    thead th { font-size: 11px; padding: 7px 1px; line-height: 1.25; word-break: keep-all; }
+    thead th small { display: none; }
+    thead th[data-short] { font-size: 0; }
+    thead th[data-short]::before { content: attr(data-short); font-size: 11.5px; }
+    tbody td { padding: 7px 2px; letter-spacing: -0.2px; }
+    #to-nrt-table th:first-child, #to-nrt-table td:first-child,
+    #from-nrt-table th:first-child, #from-nrt-table td:first-child { display: none; }
+    .info-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -332,12 +343,12 @@
           <thead>
             <tr>
               <th>운행<br><small>회사</small></th>
-              <th>시노노메 이온 앞<br><small>출발</small></th>
-              <th>긴자역<br><small>출발</small></th>
-              <th>도쿄역 야에스 남쪽 출구<br><small>출발</small></th>
-              <th>나리타 제3터미널<br><small>도착</small></th>
-              <th>나리타 제2터미널<br><small>도착</small></th>
-              <th>나리타 제1터미널<br><small>도착</small></th>
+              <th data-short="시노노메">시노노메 이온 앞<br><small>출발</small></th>
+              <th data-short="긴자">긴자역<br><small>출발</small></th>
+              <th data-short="도쿄역">도쿄역 야에스 남쪽 출구<br><small>출발</small></th>
+              <th data-short="T3">나리타 제3터미널<br><small>도착</small></th>
+              <th data-short="T2">나리타 제2터미널<br><small>도착</small></th>
+              <th data-short="T1">나리타 제1터미널<br><small>도착</small></th>
             </tr>
           </thead>
           <tbody id="to-nrt-body"></tbody>
@@ -388,12 +399,12 @@
           <thead>
             <tr>
               <th>운행<br><small>회사</small></th>
-              <th>나리타 제3터미널<br><small>5번 승강장 출발</small></th>
-              <th>나리타 제2터미널<br><small>6번 승강장 출발</small></th>
-              <th>나리타 제1터미널<br><small>7번 승강장 출발</small></th>
-              <th>도쿄역 니혼바시 출구<br><small>도착</small></th>
-              <th>긴자역<br><small>도착</small></th>
-              <th>시노노메 이온 앞<br><small>도착</small></th>
+              <th data-short="T3">나리타 제3터미널<br><small>5번 승강장 출발</small></th>
+              <th data-short="T2">나리타 제2터미널<br><small>6번 승강장 출발</small></th>
+              <th data-short="T1">나리타 제1터미널<br><small>7번 승강장 출발</small></th>
+              <th data-short="도쿄역">도쿄역 니혼바시 출구<br><small>도착</small></th>
+              <th data-short="긴자">긴자역<br><small>도착</small></th>
+              <th data-short="시노노메">시노노메 이온 앞<br><small>도착</small></th>
             </tr>
           </thead>
           <tbody id="from-nrt-body"></tbody>
