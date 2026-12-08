@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에어포트버스 도쿄·나리타 (TYO-NRT) 한글 시간표</title>
+<style>
+  :root {
+    --primary: #1a2b49;
+    --accent: #c5f74f;
+    --accent-dark: #8ab81d;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --border: #dfe4ec;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --highlight-bg: #f0f9ff;
+    --late-night-bg: #f5f3ff;
+    --late-night-text: #6d28d9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', '맑은 고딕', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 16px;
+  }
+  .backlink{display:inline-block;margin:0 0 10px;font-size:14px;font-weight:700;color:var(--primary);text-decoration:none}
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(26, 43, 73, 0.12);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    letter-spacing: 0.4px;
+  }
+  header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  header p {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .fare-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    text-align: right;
+  }
+  .fare-pill strong {
+    color: var(--accent);
+    font-size: 16px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+  }
+  .tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(26, 43, 73, 0.16);
+  }
+  .tab-btn span.sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .filter-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-right: 4px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .table-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    margin-bottom: 18px;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    max-height: 70vh;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #eef2f7;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 11px 10px;
+    border-bottom: 2px solid #cbd5e1;
+    z-index: 2;
+    font-size: 13px;
+  }
+  thead th small {
+    display: block;
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #edf1f7;
+    font-variant-numeric: tabular-nums;
+  }
+  tbody tr:hover {
+    background-color: #f8fafc;
+  }
+  tbody tr.late-night {
+    background-color: var(--late-night-bg);
+    color: var(--late-night-text);
+    font-weight: 700;
+  }
+  td.op-col {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    background: #fafbfc;
+  }
+  td.main-dep {
+    font-weight: 800;
+    color: var(--primary);
+    background: #f4f8ff;
+  }
+  td.dash {
+    color: #cbd5e1;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .info-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .info-box h3 {
+    font-size: 15px;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  .info-box ul {
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: #374151;
+  }
+  .info-box li {
+    margin-bottom: 6px;
+  }
+  .late-note {
+    background: var(--late-night-bg);
+    border-left: 4px solid var(--late-night-text);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #4c1d95;
+  }
+  .op-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 6px 12px;
+    font-size: 13px;
+  }
+  .op-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    background: #f8fafc;
+    border-radius: 6px;
+  }
+  .op-code {
+    font-weight: 800;
+    color: var(--primary);
+  }
+  @media (max-width: 640px) {
+    body { padding: 10px; }
+    header h1 { font-size: 18px; }
+    .fare-pill { text-align: left; width: 100%; }
+    .tab-btn { font-size: 14px; padding: 11px 8px; }
+    table { font-size: 13px; }
+    thead th, tbody td { padding: 8px 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <a class="backlink" href="./">← 도쿄여행단 앱으로</a>
+  <header>
+    <div>
+      <span class="badge">AIRPORT BUS TYO-NRT (2025.10.1~)</span>
+      <h1>에어포트버스 도쿄·나리타 시간표</h1>
+      <p>도쿄역·긴자·시노노메 ⇄ 나리타 공항 (제1·제2·제3터미널)</p>
+    </div>
+    <div class="fare-pill">
+      <div>기본 편도 운임 (성인) <strong>1,500엔</strong></div>
+      <div style="font-size:12px; color:#e2e8f0;">전 노선 사전 예약 불가 · 선착순 탑승</div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn" onclick="switchTab('to-nrt', this)">
+      도내 출발 → 나리타 공항행
+      <span class="sub">시노노메 · 긴자 · 도쿄역(야에스 남쪽 출구) 출발</span>
+    </button>
+    <button class="tab-btn active" onclick="switchTab('from-nrt', this)">
+      나리타 공항 출발 → 도내행
+      <span class="sub">제3터미널(5번) · 제2터미널(6번) · 제1터미널(7번) 출발</span>
+    </button>
+  </div>
+
+  <!-- TAB 1: Bound for Narita Airport -->
+  <div id="panel-to-nrt" class="panel">
+    <div class="controls">
+      <div class="filter-group">
+        <span class="filter-label">승차 정류장 필터:</span>
+        <button class="chip active" onclick="filterToNrt('all', this)">전체 보기</button>
+        <button class="chip" onclick="filterToNrt('tokyo', this)">도쿄역 출발만</button>
+        <button class="chip" onclick="filterToNrt('ginza', this)">긴자역 경유만</button>
+        <button class="chip" onclick="filterToNrt('shinonome', this)">시노노메 이온 경유만</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">시간대:</span>
+        <button class="chip active" onclick="filterHour('to-nrt-table', 'all', this)">전시간</button>
+        <button class="chip" onclick="filterHour('to-nrt-table', 'morning', this)">05~11시</button>
+        <button class="chip" onclick="filterHour('to-nrt-table', 'afternoon', this)">12~16시</button>
+        <button class="chip" onclick="filterHour('to-nrt-table', 'evening', this)">17~19시</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table id="to-nrt-table">
+          <thead>
+            <tr>
+              <th>운행<br><small>회사</small></th>
+              <th>시노노메 이온 앞<br><small>출발</small></th>
+              <th>긴자역<br><small>출발</small></th>
+              <th>도쿄역 야에스 남쪽 출구<br><small>출발</small></th>
+              <th>나리타 제3터미널<br><small>도착</small></th>
+              <th>나리타 제2터미널<br><small>도착</small></th>
+              <th>나리타 제1터미널<br><small>도착</small></th>
+            </tr>
+          </thead>
+          <tbody id="to-nrt-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>도내 승차 및 결제 방법</h3>
+        <ul>
+          <li><strong>시노노메 이온 앞 · 긴자역 승차:</strong> 승강장으로 바로 이동해 탑승 시 버스 안에서 <strong>현금</strong> 또는 <strong>교통계 IC카드(PASMO, Suica 등)</strong>로 결제합니다.</li>
+          <li><strong>도쿄역(야에스 남쪽 출구) 승차:</strong>
+            <br>- <strong>현금 / 신용카드:</strong> 승차 전 <strong>JR 고속버스 매표소</strong>에서 승차권을 구매한 뒤 승강장으로 이동하세요.
+            <br>- <strong>교통계 IC카드:</strong> 매표소를 들르지 않고 승강장으로 바로 이동해 차내에서 결제합니다.
+          </li>
+          <li><strong>조조편(도쿄역 05:00~06:00 출발):</strong> 매표소 영업시간 외이므로 승강장으로 바로 이동해 차내에서 현금 또는 IC카드로 결제하세요. (<strong>신용카드 사용 불가</strong>)</li>
+          <li>※ 화장실이 없는 차량이 운행될 수 있으며, 나리타 공항 인근 호텔행 노선은 전편 운휴 중입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Bound for Tokyo -->
+  <div id="panel-from-nrt" class="panel active">
+    <div class="controls">
+      <div class="filter-group">
+        <span class="filter-label">하차 정류장 필터:</span>
+        <button class="chip active" onclick="filterFromNrt('all', this)">전체 보기</button>
+        <button class="chip" onclick="filterFromNrt('tokyo', this)">도쿄역 하차</button>
+        <button class="chip" onclick="filterFromNrt('ginza', this)">긴자역 하차</button>
+        <button class="chip" onclick="filterFromNrt('shinonome', this)">시노노메 이온 하차</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">시간대:</span>
+        <button class="chip active" onclick="filterHour('from-nrt-table', 'all', this)">전시간</button>
+        <button class="chip" onclick="filterHour('from-nrt-table', 'morning', this)">07~11시</button>
+        <button class="chip" onclick="filterHour('from-nrt-table', 'afternoon', this)">12~16시</button>
+        <button class="chip" onclick="filterHour('from-nrt-table', 'evening', this)">17~20시</button>
+        <button class="chip" onclick="filterHour('from-nrt-table', 'night', this)">21시~심야</button>
+        <button class="chip" onclick="filterHour('from-nrt-table', 'ours', this)">12/25 우리 도착 후 (11~14시)</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table id="from-nrt-table">
+          <thead>
+            <tr>
+              <th>운행<br><small>회사</small></th>
+              <th>나리타 제3터미널<br><small>5번 승강장 출발</small></th>
+              <th>나리타 제2터미널<br><small>6번 승강장 출발</small></th>
+              <th>나리타 제1터미널<br><small>7번 승강장 출발</small></th>
+              <th>도쿄역 니혼바시 출구<br><small>도착</small></th>
+              <th>긴자역<br><small>도착</small></th>
+              <th>시노노메 이온 앞<br><small>도착</small></th>
+            </tr>
+          </thead>
+          <tbody id="from-nrt-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>나리타 공항 승차 및 결제 방법</h3>
+        <div class="late-note">
+          <strong>★ 심야편(23:20 제3터미널 출발) 안내:</strong> 심야 운임 적용 시간대(23:00~04:59)로 <strong>편도 3,000엔</strong>입니다. 승강장으로 바로 이동해 차내에서 <strong>현금</strong> 또는 <strong>교통계 IC카드</strong>로 결제하세요. (신용카드 불가)
+        </div>
+        <ul>
+          <li>각 터미널 빌딩 내 <strong>LCB 티켓 카운터</strong>에서 <strong>시간 지정 승차권</strong>을 구매한 뒤, <strong>출발 5분 전</strong>까지 승강장으로 이동하세요.</li>
+          <li>티켓 카운터에서는 <strong>현금, 교통계 IC카드(PASMO, Suica 등), 신용카드</strong> 모두 사용 가능합니다.</li>
+          <li>탑승 시 직원이 승차권을 확인하므로 제시해 주세요.</li>
+          <li>※ 화장실이 없는 차량이 운행될 수 있으며, 사전 예약 및 공항 인근 호텔행 노선은 운영하지 않습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Operator Legend -->
+  <div class="info-box">
+    <h3>운행회사 약칭 안내</h3>
+    <div class="op-grid">
+      <div class="op-item"><span class="op-code">JR</span><span>JR버스 간토</span></div>
+      <div class="op-item"><span class="op-code">HIW</span><span>헤이와 교통 (平和)</span></div>
+      <div class="op-item"><span class="op-code">ASK</span><span>아스카 교통 (あすか)</span></div>
+      <div class="op-item"><span class="op-code">NSZ</span><span>니시미사키 관광 (西岬)</span></div>
+      <div class="op-item"><span class="op-code">KEC</span><span>게이세이 치바 (京成千)</span></div>
+      <div class="op-item"><span class="op-code">KCS</span><span>게이세이 신나라시노 (京成新)</span></div>
+      <div class="op-item"><span class="op-code">KCN</span><span>게이세이 나가레야마 (京成長)</span></div>
+      <div class="op-item"><span class="op-code">KEK</span><span>게이세이 공항버스 (京成空)</span></div>
+      <div class="op-item"><span class="op-code">KWS</span><span>게이세이 시오하마 (京成塩)</span></div>
+      <div class="op-item"><span class="op-code">KEN</span><span>게이세이 나리타 (京成成)</span></div>
+      <div class="op-item"><span class="op-code">KET</span><span>게이세이 다코 (京成多)</span></div>
+      <div class="op-item"><span class="op-code">KEY</span><span>게이세이 요쓰카이도 (京成四)</span></div>
+      <div class="op-item"><span class="op-code">KER</span><span>게이세이 나리토 (京成成東)</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const toNrtData = [
+  ["JR","―","―","5:00","6:02","6:05","6:10"],
+  ["KEK","―","―","5:20","6:22","6:25","6:30"],
+  ["JR","―","―","5:30","6:32","6:35","6:40"],
+  ["JR","―","―","5:40","6:42","6:45","6:50"],
+  ["KEY","―","5:50","5:50","6:52","6:55","7:00"],
+  ["HIW","―","―","6:00","7:02","7:05","7:10"],
+  ["KCS","―","―","6:10","7:12","7:15","7:20"],
+  ["KEN","―","6:20","6:20","7:22","7:25","7:30"],
+  ["KEK","―","―","6:30","7:32","7:35","7:40"],
+  ["JR","―","6:40","6:40","7:42","7:45","7:50"],
+  ["JR","―","―","6:50","7:52","7:55","8:00"],
+  ["KEC","―","7:10","7:00","8:02","8:05","8:10"],
+  ["HIW","―","―","7:20","8:22","8:25","8:30"],
+  ["KEC","―","7:30","7:30","8:32","8:35","8:40"],
+  ["KEC","―","―","7:40","8:42","8:45","8:50"],
+  ["KER","―","8:00","8:00","9:02","9:05","9:10"],
+  ["HIW","7:30","―","8:10","9:12","9:15","9:20"],
+  ["JR","―","―","8:20","9:22","9:25","9:30"],
+  ["NSZ","―","8:30","8:30","9:32","9:35","9:40"],
+  ["NSZ","―","―","8:40","9:42","9:45","9:50"],
+  ["ASK","―","―","8:50","9:52","9:55","10:00"],
+  ["KEC","―","9:00","9:00","10:02","10:05","10:10"],
+  ["HIW","―","―","9:10","10:12","10:15","10:20"],
+  ["ASK","―","―","9:20","10:22","10:25","10:30"],
+  ["JR","―","9:30","9:30","10:32","10:35","10:40"],
+  ["JR","―","―","9:40","10:42","10:45","10:50"],
+  ["JR","―","―","9:50","10:52","10:55","11:00"],
+  ["KCN","―","10:00","10:00","11:02","11:05","11:10"],
+  ["JR","―","―","10:10","11:12","11:15","11:20"],
+  ["JR","―","―","10:20","11:22","11:25","11:30"],
+  ["HIW","―","―","10:30","11:32","11:35","11:40"],
+  ["KER","―","10:20","―","11:27","11:30","11:35"],
+  ["JR","―","―","10:40","11:42","11:45","11:50"],
+  ["ASK","―","10:40","10:50","11:52","11:55","12:00"],
+  ["KEK","―","―","11:00","12:02","12:05","12:10"],
+  ["KWS","―","―","11:10","12:12","12:15","12:20"],
+  ["NSZ","10:30","11:00","11:10","12:12","12:15","12:20"],
+  ["JR","―","―","11:20","12:22","12:25","12:30"],
+  ["KCS","―","―","11:30","12:32","12:35","12:40"],
+  ["KCN","―","11:20","11:30","12:32","12:35","12:40"],
+  ["KER","―","―","11:40","12:42","12:45","12:50"],
+  ["ASK","―","11:40","11:50","12:52","12:55","13:00"],
+  ["NSZ","―","―","12:00","13:02","13:05","13:10"],
+  ["HIW","11:30","12:00","12:10","13:12","13:15","13:20"],
+  ["KEK","―","―","12:20","13:22","13:25","13:30"],
+  ["KEY","―","12:20","12:30","13:32","13:35","13:40"],
+  ["JR","―","―","12:40","13:42","13:45","13:50"],
+  ["KEC","―","12:40","12:50","13:52","13:55","14:00"],
+  ["KEC","―","―","13:00","14:02","14:05","14:10"],
+  ["JR","―","―","13:10","14:12","14:15","14:20"],
+  ["NSZ","12:30","13:00","13:10","14:12","14:15","14:20"],
+  ["KEK","―","―","13:20","14:22","14:25","14:30"],
+  ["JR","―","―","13:30","14:32","14:35","14:40"],
+  ["KCN","―","13:20","13:30","14:32","14:35","14:40"],
+  ["KEC","―","―","13:40","14:42","14:45","14:50"],
+  ["KEK","―","―","13:50","14:52","14:55","15:00"],
+  ["KEC","―","13:40","13:50","14:52","14:55","15:00"],
+  ["JR","―","―","14:00","15:02","15:05","15:10"],
+  ["KER","―","14:00","14:10","15:12","15:15","15:20"],
+  ["KEC","―","―","14:20","15:22","15:25","15:30"],
+  ["KET","―","―","14:30","15:32","15:35","15:40"],
+  ["HIW","―","14:30","―","15:37","15:40","15:45"],
+  ["HIW","―","―","14:40","15:42","15:45","15:50"],
+  ["KEC","―","―","14:50","15:52","15:55","16:00"],
+  ["KCN","―","―","15:00","16:02","16:05","16:10"],
+  ["HIW","14:20","14:50","15:00","16:02","16:05","16:10"],
+  ["JR","―","―","15:10","16:12","16:15","16:20"],
+  ["ASK","14:40","15:10","15:20","16:22","16:25","16:30"],
+  ["JR","―","―","15:30","16:32","16:35","16:40"],
+  ["KEC","―","15:30","―","16:37","16:40","16:45"],
+  ["KEC","―","―","15:40","16:42","16:45","16:50"],
+  ["HIW","―","―","15:50","16:52","16:55","17:00"],
+  ["KEC","―","―","16:00","17:02","17:05","17:10"],
+  ["KCS","―","16:00","―","17:07","17:10","17:15"],
+  ["KER","―","―","16:10","17:12","17:15","17:20"],
+  ["JR","―","―","16:20","17:22","17:25","17:30"],
+  ["KEK","―","―","16:30","17:32","17:35","17:40"],
+  ["JR","―","16:30","―","17:37","17:40","17:45"],
+  ["HIW","―","―","16:40","17:42","17:45","17:50"],
+  ["KCS","―","―","16:50","17:52","17:55","18:00"],
+  ["JR","―","―","17:00","18:02","18:05","18:10"],
+  ["KER","―","17:00","17:10","18:12","18:15","18:20"],
+  ["KEK","―","―","17:20","18:22","18:25","18:30"],
+  ["KEC","―","―","17:30","18:32","18:35","18:40"],
+  ["ASK","―","17:30","17:40","18:42","18:45","18:50"],
+  ["JR","―","―","17:50","18:52","18:55","19:00"],
+  ["KEK","―","―","18:00","19:02","19:05","19:10"],
+  ["KEK","―","18:00","18:10","19:12","19:15","19:20"],
+  ["JR","―","―","18:20","19:22","19:25","19:30"],
+  ["KEC","―","―","18:40","19:42","19:45","19:50"],
+  ["KEY","―","―","18:50","19:52","19:55","20:00"],
+  ["HIW","―","―","19:00","20:02","20:05","20:10"],
+  ["KEK","―","―","19:10","20:12","20:15","20:20"],
+  ["JR","―","―","19:20","20:22","20:25","20:30"],
+  ["KEC","―","―","19:30","20:32","20:35","20:40"]
+];
+
+const fromNrtData = [
+  ["JR","7:15","7:20","7:25","8:53","9:06","―"],
+  ["JR","7:30","7:35","7:40","9:08","―","―"],
+  ["KEK","7:50","7:55","8:00","9:28","―","―"],
+  ["KEY","8:10","8:15","8:20","9:48","―","―"],
+  ["HIW","8:20","8:25","8:30","9:58","10:11","10:36"],
+  ["KCS","8:30","8:35","8:40","10:08","―","―"],
+  ["KEK","8:40","8:45","8:50","10:18","10:31","―"],
+  ["JR","9:00","9:05","9:10","10:38","10:51","―"],
+  ["KEC","9:10","9:15","9:20","10:48","―","―"],
+  ["KEC","9:20","9:25","9:30","10:58","11:11","―"],
+  ["JR","9:30","9:35","9:40","11:03","―","―"],
+  ["HIW","9:40","9:45","9:50","11:08","11:21","11:46"],
+  ["KEK","9:50","9:55","10:00","11:08","―","―"],
+  ["KEC","10:00","10:05","10:10","11:18","―","―"],
+  ["HIW","10:10","10:15","10:20","11:28","11:41","―"],
+  ["KEK","10:20","10:25","10:30","11:38","―","―"],
+  ["KCN","10:30","10:35","10:40","11:48","―","―"],
+  ["KEC","10:35","10:40","10:45","―","11:59","―"],
+  ["JR","10:40","10:45","10:50","11:58","―","―"],
+  ["KET","10:50","10:55","11:00","12:08","―","―"],
+  ["KER","11:00","11:05","11:10","12:18","―","―"],
+  ["NSZ","11:05","11:10","11:15","―","12:29","12:54"],
+  ["KER","11:10","11:15","11:20","12:28","―","―"],
+  ["NSZ","11:20","11:25","11:30","12:38","―","―"],
+  ["HIW","11:25","11:30","11:35","―","12:49","―"],
+  ["KEC","11:30","11:35","11:40","12:48","―","―"],
+  ["ASK","11:40","11:45","11:50","12:58","―","―"],
+  ["ASK","11:45","11:50","11:55","―","13:09","13:34"],
+  ["KEC","11:50","11:55","12:00","13:08","―","―"],
+  ["KEC","12:00","12:05","12:10","13:18","―","―"],
+  ["HIW","12:05","12:10","12:15","―","13:29","13:54"],
+  ["JR","12:10","12:15","12:20","13:28","―","―"],
+  ["JR","12:20","12:25","12:30","13:38","―","―"],
+  ["JR","12:25","12:30","12:35","―","13:49","―"],
+  ["KEC","12:30","12:35","12:40","13:48","―","―"],
+  ["JR","12:40","12:45","12:50","13:58","―","―"],
+  ["HIW","12:50","12:55","13:00","14:08","―","―"],
+  ["KCS","12:55","13:00","13:05","―","14:19","―"],
+  ["JR","13:00","13:05","13:10","14:18","―","―"],
+  ["KER","13:10","13:15","13:20","14:28","―","―"],
+  ["HIW","13:15","13:20","13:25","―","14:39","15:04"],
+  ["KEK","13:20","13:25","13:30","14:38","―","―"],
+  ["ASK","13:25","13:30","13:35","―","14:49","―"],
+  ["KWS","13:30","13:35","13:40","14:48","―","―"],
+  ["NSZ","13:35","13:40","13:45","―","14:59","15:24"],
+  ["JR","13:40","13:45","13:50","14:58","―","―"],
+  ["KCN","13:50","13:55","14:00","15:08","―","―"],
+  ["KCS","13:55","14:00","14:05","―","15:19","―"],
+  ["KER","14:00","14:05","14:10","15:18","―","―"],
+  ["ASK","14:10","14:15","14:20","15:28","―","―"],
+  ["NSZ","14:15","14:20","14:25","―","15:39","16:04"],
+  ["KEK","14:20","14:25","14:30","15:38","―","―"],
+  ["KEK","14:30","14:35","14:40","15:48","―","―"],
+  ["HIW","14:35","14:40","14:45","―","15:59","16:24"],
+  ["KEC","14:40","14:45","14:50","15:58","―","―"],
+  ["JR","14:50","14:55","15:00","16:08","16:21","―"],
+  ["KEY","15:00","15:05","15:10","16:18","―","―"],
+  ["KEK","15:10","15:15","15:20","16:28","16:41","―"],
+  ["JR","15:20","15:25","15:30","16:38","―","―"],
+  ["KEC","15:30","15:35","15:40","16:48","―","―"],
+  ["NSZ","15:35","15:40","15:45","―","16:59","17:24"],
+  ["KEK","15:40","15:45","15:50","16:58","―","―"],
+  ["JR","15:50","15:55","16:00","17:08","―","―"],
+  ["KCN","16:00","16:05","16:10","17:18","17:31","―"],
+  ["KEK","16:10","16:15","16:20","17:28","―","―"],
+  ["KEC","16:20","16:25","16:30","17:38","―","―"],
+  ["JR","16:25","16:30","16:35","―","17:49","―"],
+  ["KEC","16:30","16:35","16:40","17:58","―","―"],
+  ["HIW","16:40","16:45","16:50","18:08","18:21","18:46"],
+  ["KEC","16:50","16:55","17:00","18:18","―","―"],
+  ["HIW","17:00","17:05","17:10","18:28","18:41","―"],
+  ["JR","17:10","17:15","17:20","18:38","―","―"],
+  ["HIW","17:20","17:25","17:30","18:48","19:01","―"],
+  ["KEN","17:30","17:35","17:40","18:58","―","―"],
+  ["KEC","17:40","17:45","17:50","19:08","19:21","―"],
+  ["HIW","17:50","17:55","18:00","19:18","―","―"],
+  ["JR","18:00","18:05","18:10","19:28","19:41","―"],
+  ["JR","18:10","18:15","18:20","19:38","―","―"],
+  ["JR","18:20","18:25","18:30","19:48","20:01","―"],
+  ["KEC","18:30","18:35","18:40","19:58","―","―"],
+  ["JR","18:40","18:45","18:50","20:08","20:21","―"],
+  ["HIW","18:50","18:55","19:00","20:18","―","―"],
+  ["KER","19:00","19:05","19:10","20:28","20:41","―"],
+  ["KCS","19:10","19:15","19:20","20:38","―","―"],
+  ["KER","19:20","19:25","19:30","20:38","20:51","―"],
+  ["JR","19:30","19:35","19:40","20:48","―","―"],
+  ["KEK","19:40","19:45","19:50","20:58","21:11","―"],
+  ["JR","19:50","19:55","20:00","21:08","―","―"],
+  ["ASK","20:00","20:05","20:10","21:18","21:31","―"],
+  ["KEC","20:20","20:25","20:30","21:38","21:51","―"],
+  ["KEK","20:40","20:45","20:50","21:58","―","―"],
+  ["KEY","20:50","20:55","21:00","22:08","22:21","―"],
+  ["JR","21:00","21:05","21:10","22:18","―","―"],
+  ["HIW","21:10","21:15","21:20","22:28","22:41","―"],
+  ["KEK","21:20","21:25","21:30","22:38","―","―"],
+  ["KEC","21:30","21:35","21:40","22:48","―","―"],
+  ["KEC","21:45","21:50","21:55","23:03","―","―"],
+  ["KEC","22:00","22:05","22:10","23:18","―","―"],
+  ["HIW","22:15","22:20","22:25","23:33","―","―"],
+  ["JR","22:30","22:35","22:40","23:48","―","―"],
+  ["KCS","22:45","22:50","22:55","0:03","―","―"],
+  ["★ HIW","23:20","23:25","23:30","0:38","―","―"]
+];
+
+function getHour(timeStr) {
+  if (!timeStr || timeStr === "―") return -1;
+  return parseInt(timeStr.split(":")[0], 10);
+}
+
+function renderTables() {
+  const toBody = document.getElementById("to-nrt-body");
+  toBody.innerHTML = toNrtData.map(row => {
+    const depTime = row[3] !== "―" ? row[3] : (row[2] !== "―" ? row[2] : row[1]);
+    const hr = getHour(depTime);
+    return `<tr data-shinonome="${row[1]!=='―'}" data-ginza="${row[2]!=='―'}" data-tokyo="${row[3]!=='―'}" data-hour="${hr}">
+      <td class="op-col">${row[0]}</td>
+      <td class="${row[1]==='―'?'dash':''}">${row[1]}</td>
+      <td class="${row[2]==='―'?'dash':''}">${row[2]}</td>
+      <td class="${row[3]==='―'?'dash':'main-dep'}">${row[3]}</td>
+      <td>${row[4]}</td>
+      <td>${row[5]}</td>
+      <td>${row[6]}</td>
+    </tr>`;
+  }).join("");
+
+  const fromBody = document.getElementById("from-nrt-body");
+  fromBody.innerHTML = fromNrtData.map(row => {
+    const isLate = row[0].includes("★");
+    const hr = getHour(row[1]);
+    return `<tr class="${isLate?'late-night':''}" data-tokyo="${row[4]!=='―'}" data-ginza="${row[5]!=='―'}" data-shinonome="${row[6]!=='―'}" data-hour="${hr}">
+      <td class="op-col">${row[0]}</td>
+      <td class="main-dep">${row[1]}</td>
+      <td class="main-dep">${row[2]}</td>
+      <td class="main-dep">${row[3]}</td>
+      <td class="${row[4]==='―'?'dash':''}">${row[4]}</td>
+      <td class="${row[5]==='―'?'dash':''}">${row[5]}</td>
+      <td class="${row[6]==='―'?'dash':''}">${row[6]}</td>
+    </tr>`;
+  }).join("");
+}
+
+let state = {
+  toStop: 'all', toHour: 'all',
+  fromStop: 'all', fromHour: 'all'
+};
+
+function applyFilters(tableId, stopFilter, hourFilter) {
+  const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+  rows.forEach(tr => {
+    let showStop = true;
+    if (stopFilter !== 'all') {
+      showStop = tr.dataset[stopFilter] === 'true';
+    }
+    let showHour = true;
+    const hr = parseInt(tr.dataset.hour, 10);
+    if (hourFilter === 'morning') showHour = hr >= 5 && hr <= 11;
+    else if (hourFilter === 'afternoon') showHour = hr >= 12 && hr <= 16;
+    else if (hourFilter === 'evening') showHour = hr >= 17 && hr <= 20;
+    else if (hourFilter === 'night') showHour = hr >= 21 || hr === 0;
+    else if (hourFilter === 'ours') showHour = hr >= 11 && hr <= 14;
+
+    tr.style.display = (showStop && showHour) ? '' : 'none';
+  });
+}
+
+function setActiveChip(btn) {
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function filterToNrt(stop, btn) {
+  setActiveChip(btn);
+  state.toStop = stop;
+  applyFilters('to-nrt-table', state.toStop, state.toHour);
+}
+
+function filterFromNrt(stop, btn) {
+  setActiveChip(btn);
+  state.fromStop = stop;
+  applyFilters('from-nrt-table', state.fromStop, state.fromHour);
+}
+
+function filterHour(tableId, period, btn) {
+  setActiveChip(btn);
+  if (tableId === 'to-nrt-table') {
+    state.toHour = period;
+    applyFilters('to-nrt-table', state.toStop, state.toHour);
+  } else {
+    state.fromHour = period;
+    applyFilters('from-nrt-table', state.fromStop, state.fromHour);
+  }
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+renderTables();
+</script>
+</body>
+</html>
