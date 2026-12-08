@@ -1011,7 +1011,10 @@ const LINES=[
  {k:'T',name:'도큐 도요코선',c:'var(--m-t)',st:['shibuya','daikanyama','nakameguro']}];
 const KEYST=['nakameguro','ebisu','hibiya','ginza','tsukiji','akihabara','ueno','aoyama1','omotesando','shibuya','shinjuku','tsukishima','toyosu','kiyosumi','kamiyacho','daikanyama','shimbashi','azabujuban','monzen'];
 const sxy=k=>prj(ST[k][2],ST[k][3]);
-const stName=k=>ST[k]?ST[k][0]:k;
+const stName=k=>ST[k]?ST[k][0]:(typeof XST!=='undefined'&&XST[k])?XST[k][0]:k==='narita'?'나리타 공항':k==='haneda'?'하네다 공항':k;
+const dayStart=n=>(trip.dayStart||{})[String(n)]||'';
+const dayEnds=n=>{const e=(trip.dayEnd||{})[String(n)];if(!e)return [];return (Array.isArray(e)?e:[e]).map(x=>typeof x==='string'?{name:x,who:[]}:{name:x.name||'',who:x.who||[]}).filter(x=>x.name)};
+const endWho=e=>e.who&&e.who.length?e.who.map(memberName).join('·'):'';
 const ptStr=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
 function legPts(l){const L=LINES.find(x=>x.k===l.line);if(L){const i=L.st.indexOf(l.from),j=L.st.indexOf(l.to);if(i>=0&&j>=0){const seq=i<j?L.st.slice(i,j+1):L.st.slice(j,i+1).reverse();return seq.map(sxy)}}return ST[l.from]&&ST[l.to]?[sxy(l.from),sxy(l.to)]:null}
 const dayLegs=n=>((trip.dayRoutes||{})[String(n)]||[]);
@@ -1044,7 +1047,7 @@ const LMG={tower:'<path d="M0,-22 L-7,0 M0,-22 L7,0 M-4.2,-9 H4.2 M-5.6,-4.5 H5.
 function landmarksSvg(){if(!showLm)return '';return LANDMARKS.map(([nm,la,ln,t])=>{const [x,y]=prj(la,ln);return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" fill="var(--lm)" stroke="var(--lm)" opacity=".85"><title>${nm}</title>${LMG[t]}<text class="lm-l" x="0" y="12" text-anchor="middle" fill="var(--lm)">${nm}</text></g>`}).join('')}
 function routeCard(n){
   const legs=dayLegs(n);if(!legs.length)return `<div class="hint">Day ${n} 지하철 경로가 아직 없어요.</div>`;
-  return `<div class="spread"><h3>롯폰기역에서 가는 길 · Day ${n}</h3><span class="hint">시간은 대략(승차 시간)이에요. 환승·대기는 빠져 있어요.</span></div>
+  return `<div class="spread"><h3>${dayStart(n)?esc(dayStart(n))+'에서':'롯폰기역에서'} 가는 길 · Day ${n}</h3><span class="hint">시간은 대략(승차 시간)이에요. 환승·대기는 빠져 있어요.</span></div>
    <div style="margin-top:6px">${legs.map(l=>{const L=LINES.find(x=>x.k===l.line);const a=ST[l.from],b=ST[l.to];
     return `<div class="mleg"><span class="lb" style="--c:${L?L.c:'var(--muted)'}">${L?L.k:'↔'}</span><div class="t"><b>${esc(stName(l.from))} → ${esc(stName(l.to))}</b> <span class="small muted">${L?esc(L.name):'다른 노선·도보'}${l.min?' · 약 '+l.min+'분':''}</span>${l.note?`<div class="hint">${esc(l.note)}</div>`:''}</div>${a&&b?`<a class="btn sm" href="${esc(dirUrl(a[1]+'駅',b[1]+'駅','transit'))}" target="_blank" rel="noopener">경로</a>`:''}</div>`}).join('')}</div>`;
 }
@@ -1555,19 +1558,21 @@ function renderPlan(){
     <details class="fold" data-keep="dayZones" style="margin:10px 0 8px"${openFold.dayZones?' open':''}><summary><span class="label">이날 구역</span> <span class="small" style="font-weight:500">${zs.length?zs.map(k=>esc(zoneName(k))).join(' · '):'아직 안 정했어요'}</span> <span class="hint">바꾸기</span></summary><div class="row">${ZONES.map(z=>`<button class="tog${zs.includes(z.k)?' on':''}" data-dz="${z.k}">${esc(z.name)}</button>`).join('')}</div></details>
     <textarea class="daynote" rows="${Math.min(4,Math.max(1,Math.ceil(dn.length/60)))}" data-act="daynote" data-day="${n}" aria-label="Day ${n} 메모" placeholder="이날 메모 (예약 시간, 만날 곳…)" style="margin:0">${esc(dn)}</textarea>`;
   // route
-  const ps=dayStops(n),hotel=trip.hotel;
-  const pts=[...(hotel?[hotel]:[]),...ps.map(loc),...(hotel&&ps.length?[hotel]:[])];const ru=dayRouteUrl(pts);
+  const ps=dayStops(n),hotel=trip.hotel,start=dayStart(n)||hotel;
+  const ends=dayEnds(n),fin=ends.length?ends[0].name:hotel;
+  const pts=[...(start?[start]:[]),...ps.map(loc),...(fin&&ps.length?[fin]:[])];const ru=dayRouteUrl(pts);
   let h=`<div class="spread"><h3>동선 <span class="mono muted small">${ps.length}곳</span></h3><div class="row"><button class="btn sm primary" data-act="openSheet" data-day="${n}">＋ 장소 추가</button><button class="btn sm" data-act="autosort" ${ps.length<2?'disabled':''}>가까운 순으로 정렬</button>${ru?`<a class="btn sm primary" href="${esc(ru)}" target="_blank" rel="noopener">구글맵 전체 동선</a>`:''}</div></div>`;
   if(!ps.length) h+=`<div class="empty" style="margin-top:10px">아직 비어 있어요. 오른쪽(아래) 목록에서 ‘담기’를 눌러 채워보세요.</div>`;
   else{
-    if(hotel) h+=`<div class="rstop"><span class="num" style="background:var(--muted)">H</span><div class="t"><span class="label">출발</span> <strong>${esc(hotel)}</strong></div></div><div class="rleg">↓ ${legLinks(hotel,loc(ps[0]))}</div>`;
+    if(start) h+=`<div class="rstop"><span class="num" style="background:var(--muted)">${start===hotel?'H':'✈'}</span><div class="t"><span class="label">출발</span> <strong>${esc(start)}</strong></div></div><div class="rleg">↓ ${legLinks(start,loc(ps[0]))}</div>`;
     ps.forEach((p,k)=>{const wd=warnFor(p,n);
       h+=`<div class="rstop"><span class="num">${k+1}</span>${sta(p)}<div class="t"><strong>${esc(p.name)}</strong><div class="small muted">${esc(zoneName(p.zone||'unknown'))}${p.reserve&&/필수|예약제/.test(p.reserve)?' · 예약 '+esc(p.reserve):''}</div>${wd?`<span class="pill warn">이날 ${esc(wd)}</span>`:''}</div>
         <div class="row"><select class="mini" data-act="slot" data-id="${p.id}" aria-label="시간대">${SLOTS.map(x=>`<option value="${x}"${(p.slot||'')===x?' selected':''}>${x||'시간대'}</option>`).join('')}</select>
         <button class="btn sm" data-act="move" data-dir="-1" data-id="${p.id}" ${k===0?'disabled':''} aria-label="위로">↑</button><button class="btn sm" data-act="move" data-dir="1" data-id="${p.id}" ${k===ps.length-1?'disabled':''} aria-label="아래로">↓</button>
         <button class="btn sm ghost" data-goto="${p.id}">정보</button><button class="btn sm ghost" data-act="rmDay" data-id="${p.id}">빼기</button></div></div>`;
       if(k<ps.length-1) h+=`<div class="rleg">↓ ${legLinks(loc(p),loc(ps[k+1]))}${p.zone===ps[k+1].zone&&ZO[p.zone]?' <span class="muted">· 같은 구역</span>':''}</div>`;});
-    if(hotel) h+=`<div class="rleg">↓ ${legLinks(loc(ps[ps.length-1]),hotel)}</div><div class="rstop" style="border-bottom:0"><span class="num" style="background:var(--muted)">H</span><div class="t"><span class="label">숙소로</span> <strong>${esc(hotel)}</strong></div></div>`;
+    if(ends.length) ends.forEach((e,i)=>{h+=`<div class="rleg">↓ ${legLinks(loc(ps[ps.length-1]),e.name)}</div><div class="rstop"${i===ends.length-1?' style="border-bottom:0"':''}><span class="num" style="background:var(--muted)">✈</span><div class="t"><span class="label">공항으로</span> <strong>${esc(e.name)}</strong>${endWho(e)?`<div class="small muted">${esc(endWho(e))}</div>`:''}</div></div>`});
+    else if(hotel) h+=`<div class="rleg">↓ ${legLinks(loc(ps[ps.length-1]),hotel)}</div><div class="rstop" style="border-bottom:0"><span class="num" style="background:var(--muted)">H</span><div class="t"><span class="label">숙소로</span> <strong>${esc(hotel)}</strong></div></div>`;
   }
   $('#dayRoute').innerHTML=h;
   // mini map
@@ -1610,7 +1615,7 @@ function renderOverview(D){
     const rows=ps.map((p,j)=>{const wd=warnFor(p,k);return `<li class="ovs${ed&&editSel.has(p.id)?' sel':''}" data-sid="${p.id}">${ed?`<button class="grip" type="button" data-grip="${p.id}" aria-label="${esc(p.name)} 끌어서 순서 바꾸기">⠿</button><input type="checkbox" class="ck" data-esel="${p.id}" ${editSel.has(p.id)?'checked':''} aria-label="${esc(p.name)} 선택">`:''}<span class="num">${j+1}</span>${catIcon(catOf(p),20,false)}<div class="t"><b>${esc(p.name)}</b><div class="small muted">${esc(zoneName(p.zone||'unknown'))}${p.slot?' · '+esc(p.slot):''}${p.reserve&&/필수|예약제/.test(p.reserve)?' · 예약 '+esc(p.reserve):''}</div>${wd?`<span class="pill warn">이날 ${esc(wd)}</span>`:''}</div>${prefBadge(p,true)}${ed?`<button class="btn sm" data-act="move" data-dir="-1" data-id="${p.id}" ${j===0?'disabled':''} aria-label="위로">↑</button><button class="btn sm" data-act="move" data-dir="1" data-id="${p.id}" ${j===ps.length-1?'disabled':''} aria-label="아래로">↓</button>`:`<button class="btn sm ghost" data-goto="${p.id}">정보</button>`}</li>`}).join('');
     const nSel=ps.filter(p=>editSel.has(p.id)).length;
     return `<div class="panel sec dayov" data-day="${k}">
-      <div class="spread"><div><h2>Day ${k}<small>${esc(dayDate(k))}</small></h2><div class="hint">${ps.length}곳${zs?' · '+esc(zs):''}${who.length<trip.members.length?' · '+who.map(memberName).map(esc).join('·'):''}</div></div>
+      <div class="spread"><div><h2>Day ${k}<small>${esc(dayDate(k))}</small></h2><div class="hint">${dayStart(k)?'✈ '+esc(dayStart(k))+' 출발 · ':''}${dayEnds(k).length?'✈ 귀국 공항: '+dayEnds(k).map(e=>esc(e.name.replace(/ ?\(.*\)/,'').replace(/ ?(국제)?공항$/,''))+(endWho(e)?'('+esc(endWho(e))+')':'')).join(' / ')+' · ':''}${ps.length}곳${zs?' · '+esc(zs):''}${who.length<trip.members.length?' · '+who.map(memberName).map(esc).join('·'):''}</div></div>
         <div class="row"><button class="btn sm" data-plan-day="${k}">지도·동선</button>${ps.length?`<button class="btn sm${ed?' primary':''}" data-act="editDay" data-day="${k}">${ed?'편집 끝':'편집'}</button>`:''}</div></div>
       ${dn?`<div class="note" style="margin-top:6px">${linkify(dn.length>160?dn.slice(0,160)+'…':dn)}</div>`:''}
       ${ps.length?`<ol class="ovlist" data-dlist="${k}">${rows}</ol>`:`<div class="empty" style="margin:10px 0 8px">아직 비어 있어요</div>`}
